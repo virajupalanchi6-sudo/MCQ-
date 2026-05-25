@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physiology MCQ Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d2e;
+    --surface2: #222640;
+    --accent: #7c6af7;
+    --accent2: #a78bfa;
+    --green: #22d3a0;
+    --red: #f87171;
+    --yellow: #fbbf24;
+    --text: #e8e6f0;
+    --muted: #9896b0;
+    --border: #2e3050;
+    --card: #1e2035;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* GRID BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(124,106,247,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124,106,247,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .glow-orb {
+    position: fixed;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124,106,247,0.12) 0%, transparent 70%);
+    top: -100px; left: -100px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .glow-orb2 {
+    position: fixed;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(34,211,160,0.08) 0%, transparent 70%);
+    bottom: -100px; right: -100px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .app { position: relative; z-index: 1; }
+
+  /* ====== HOME ====== */
+  #home {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 20px;
+  }
+
+  .hero {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(124,106,247,0.15);
+    border: 1px solid rgba(124,106,247,0.3);
+    color: var(--accent2);
+    padding: 6px 18px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 24px;
+    letter-spacing: 0.5px;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 6vw, 64px);
+    line-height: 1.1;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #fff 30%, var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    color: var(--muted);
+    font-size: 17px;
+    font-weight: 300;
+    max-width: 500px;
+    margin: 0 auto 40px;
+    line-height: 1.6;
+  }
+
+  .stats-bar {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--accent2);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* CATEGORIES */
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    margin-bottom: 24px;
+    color: var(--text);
+  }
+
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    width: 100%;
+    max-width: 900px;
+    margin-bottom: 48px;
+  }
+
+  .category-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .category-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .category-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(124,106,247,0.15);
+  }
+
+  .category-card:hover::before { opacity: 1; }
+
+  .cat-icon { font-size: 32px; margin-bottom: 12px; display: block; }
+  .cat-title { font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+  .cat-count { font-size: 13px; color: var(--muted); }
+
+  .cat-progress-bar {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    margin-top: 16px;
+    overflow: hidden;
+  }
+
+  .cat-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 2px;
+    width: 0%;
+    transition: width 0.5s ease;
+  }
+
+  /* SPECIAL CARDS */
+  .mode-cards {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 700px;
+    width: 100%;
+  }
+
+  .mode-card {
+    flex: 1;
+    min-width: 200px;
+    background: linear-gradient(135deg, rgba(124,106,247,0.15), rgba(124,106,247,0.05));
+    border: 1px solid rgba(124,106,247,0.25);
+    border-radius: 20px;
+    padding: 28px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+  }
+
+  .mode-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(124,106,247,0.2);
+  }
+
+  .mode-card .icon { font-size: 36px; margin-bottom: 12px; display: block; }
+  .mode-card h3 { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+  .mode-card p { font-size: 13px; color: var(--muted); }
+
+  /* ====== QUIZ ====== */
+  #quiz {
+    display: none;
+    min-height: 100vh;
+    padding: 30px 20px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .quiz-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .back-btn {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+
+  .back-btn:hover { border-color: var(--accent); background: var(--surface2); }
+
+  .quiz-meta {
+    flex: 1;
+  }
+
+  .quiz-category-label {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .quiz-progress-text {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .quiz-timer {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--accent2);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 8px 16px;
+    border-radius: 12px;
+    min-width: 80px;
+    text-align: center;
+  }
+
+  .progress-bar {
+    width: 100%;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    margin-bottom: 40px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+
+  .question-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 36px;
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .question-num {
+    font-size: 12px;
+    color: var(--accent2);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+
+  .question-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(17px, 3vw, 22px);
+    line-height: 1.5;
+    color: var(--text);
+  }
+
+  .options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .option-btn {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 22px;
+    cursor: pointer;
+    text-align: left;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.4;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: all 0.15s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: rgba(124,106,247,0.08);
+  }
+
+  .option-btn:disabled { cursor: default; }
+
+  .option-letter {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+    color: var(--muted);
+    transition: all 0.15s;
+  }
+
+  .option-btn:hover:not(:disabled) .option-letter {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+
+  .option-btn.correct {
+    border-color: var(--green);
+    background: rgba(34,211,160,0.1);
+    animation: pulse-correct 0.3s ease;
+  }
+
+  .option-btn.correct .option-letter {
+    background: var(--green);
+    border-color: var(--green);
+    color: #0f1117;
+  }
+
+  .option-btn.wrong {
+    border-color: var(--red);
+    background: rgba(248,113,113,0.1);
+    animation: shake 0.3s ease;
+  }
+
+  .option-btn.wrong .option-letter {
+    background: var(--red);
+    border-color: var(--red);
+    color: white;
+  }
+
+  @keyframes pulse-correct {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+    100% { transform: translateX(0); }
+  }
+
+  .quiz-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 8px;
+  }
+
+  .btn {
+    padding: 14px 28px;
+    border-radius: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white;
+    box-shadow: 0 4px 20px rgba(124,106,247,0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(124,106,247,0.4);
+  }
+
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    background: var(--surface2);
+  }
+
+  .btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+    transform: none !important;
+  }
+
+  /* ====== RESULTS ====== */
+  #results {
+    display: none;
+    min-height: 100vh;
+    padding: 60px 20px;
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .result-emoji {
+    font-size: 72px;
+    display: block;
+    margin-bottom: 20px;
+    animation: bounce-in 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  @keyframes bounce-in {
+    0% { transform: scale(0); }
+    100% { transform: scale(1); }
+  }
+
+  .result-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 5vw, 48px);
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, #fff, var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .result-subtitle {
+    color: var(--muted);
+    font-size: 16px;
+    margin-bottom: 40px;
+  }
+
+  .score-ring {
+    width: 160px; height: 160px;
+    margin: 0 auto 40px;
+    position: relative;
+  }
+
+  .score-ring svg {
+    transform: rotate(-90deg);
+  }
+
+  .score-ring .track { fill: none; stroke: var(--border); stroke-width: 10; }
+  .score-ring .fill {
+    fill: none;
+    stroke: url(#scoreGrad);
+    stroke-width: 10;
+    stroke-linecap: round;
+    stroke-dasharray: 440;
+    stroke-dashoffset: 440;
+    transition: stroke-dashoffset 1.2s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .score-center {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+
+  .score-pct {
+    font-family: 'DM Serif Display', serif;
+    font-size: 38px;
+    line-height: 1;
+    color: var(--text);
+  }
+
+  .score-label { font-size: 12px; color: var(--muted); }
+
+  .result-stats {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+
+  .result-stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 28px;
+    min-width: 120px;
+  }
+
+  .result-stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    display: block;
+  }
+
+  .result-stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .result-stat.correct .result-stat-num { color: var(--green); }
+  .result-stat.wrong .result-stat-num { color: var(--red); }
+  .result-stat.time .result-stat-num { color: var(--accent2); }
+
+  .result-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+
+  /* REVIEW */
+  .review-section {
+    text-align: left;
+    margin-top: 20px;
+  }
+
+  .review-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 12px;
+    border-left: 3px solid var(--border);
+  }
+
+  .review-item.correct-review { border-left-color: var(--green); }
+  .review-item.wrong-review { border-left-color: var(--red); }
+
+  .review-q {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+
+  .review-ans {
+    font-size: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .review-your { color: var(--red); }
+  .review-correct { color: var(--green); }
+
+  .hidden { display: none !important; }
+
+  /* Responsive */
+  @media(max-width: 600px) {
+    .question-card { padding: 24px 20px; }
+    .option-btn { padding: 14px 16px; font-size: 14px; }
+    .quiz-actions { flex-direction: column; }
+    .btn { width: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<div class="glow-orb"></div>
+<div class="glow-orb2"></div>
+
+<div class="app">
+
+<!-- HOME -->
+<div id="home">
+  <div class="hero">
+    <div class="hero-badge">🧬 Physiology MCQ Practice</div>
+    <h1>Master Your<br>Physiology Knowledge</h1>
+    <p>Practice with 619+ exam-style questions across Blood, Excitable Tissue, CNS, and Heart chapters.</p>
+    <div class="stats-bar">
+      <div class="stat">
+        <span class="stat-num" id="totalQCount">619</span>
+        <span class="stat-label">Questions</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">4</span>
+        <span class="stat-label">Categories</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="completedCount">0</span>
+        <span class="stat-label">Completed</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="width:100%;max-width:900px;margin:0 auto">
+    <p class="section-title" style="text-align:center">📚 Select a Category</p>
+    <div class="categories-grid" id="categoriesGrid"></div>
+
+    <p class="section-title" style="text-align:center;margin-top:16px">🎯 Practice Mode</p>
+    <div class="mode-cards">
+      <div class="mode-card" onclick="startQuiz(-1, false)">
+        <span class="icon">🎲</span>
+        <h3>Random Practice</h3>
+        <p>Mix of all categories</p>
+      </div>
+      <div class="mode-card" onclick="startQuiz(-1, true)">
+        <span class="icon">📝</span>
+        <h3>Test Mode</h3>
+        <p>Timed assessment</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz">
+  <div class="quiz-header">
+    <button class="back-btn" onclick="goHome()">←</button>
+    <div class="quiz-meta">
+      <div class="quiz-category-label" id="quizCatLabel"></div>
+      <div class="quiz-progress-text" id="quizProgressText"></div>
+    </div>
+    <div class="quiz-timer" id="quizTimer">00:00</div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div class="question-card">
+    <div class="question-num" id="questionNum"></div>
+    <div class="question-text" id="questionText"></div>
+  </div>
+
+  <div class="options-grid" id="optionsGrid"></div>
+
+  <div class="quiz-actions">
+    <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">← Previous</button>
+    <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Next Question →</button>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="results">
+  <span class="result-emoji" id="resultEmoji">🎉</span>
+  <div class="result-title" id="resultTitle">Quiz Complete!</div>
+  <div class="result-subtitle" id="resultSubtitle"></div>
+
+  <div class="score-ring">
+    <svg width="160" height="160" viewBox="0 0 160 160">
+      <defs>
+        <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#7c6af7"/>
+          <stop offset="100%" style="stop-color:#a78bfa"/>
+        </linearGradient>
+      </defs>
+      <circle class="track" cx="80" cy="80" r="70"/>
+      <circle class="fill" id="scoreCircle" cx="80" cy="80" r="70"/>
+    </svg>
+    <div class="score-center">
+      <div class="score-pct" id="scorePct">0%</div>
+      <div class="score-label">Score</div>
+    </div>
+  </div>
+
+  <div class="result-stats">
+    <div class="result-stat correct">
+      <span class="result-stat-num" id="resCorrect">0</span>
+      <span class="result-stat-label">Correct</span>
+    </div>
+    <div class="result-stat wrong">
+      <span class="result-stat-num" id="resWrong">0</span>
+      <span class="result-stat-label">Incorrect</span>
+    </div>
+    <div class="result-stat time">
+      <span class="result-stat-num" id="resTime">00:00</span>
+      <span class="result-stat-label">Time Taken</span>
+    </div>
+  </div>
+
+  <div class="result-actions">
+    <button class="btn btn-secondary" onclick="toggleReview()">📋 Review Answers</button>
+    <button class="btn btn-primary" onclick="goHome()">🏠 Back to Home</button>
+  </div>
+
+  <div class="review-section hidden" id="reviewSection"></div>
+</div>
+
+</div>
+
+<script>
+const QUIZ_DATA = [{"title": "Blood System", "icon": "🩸", "questions": [{"q": "What is normal hematocrit?", "opts": ["20-25", "30-35", "40-45", "50-55", "60-65"], "ans": 2}, {"q": "What is normal osmotic pressure of blood (in atmospheres)?", "opts": ["55-65", "66-76", "77-87", "88-98", "9,9-10,9"], "ans": 1}, {"q": "What is normal pH of the blood?", "opts": ["6.35-6.45", "6.55-6.65", "7.35-7.45", "7.55-7.65", "8.35-8.45", "8.55-8.65"], "ans": 2}, {"q": "What is normal oncotic blood pressure (in mm Hg)?", "opts": ["10-15", "15-20", "25-30", "35-40", "45-50"], "ans": 2}, {"q": "What is the concentration of isotonic NaCl solution?", "opts": ["five%", "three%", "one%", "0,9%", "0,75%"], "ans": 3}, {"q": "What solutions are called hypotonic?", "opts": ["solutions, with a reduced level of protein in comparison with blood plasma", "solutions, with a reduced level of albumins in comparison with blood plasma", "solutions with a reduced concentration of ions in comparison with blood plasma", "solutions with a reduced concentration of cations in comparison with blood plasma", "solutions with a reduced concentration of anions in comparison with blood plasma", "solutions with a reduced level of hydrogen ions in comparison with blood plasma"], "ans": 2}, {"q": "What solutions are called hypertensive?", "opts": ["solutions, with a reduced level of protein in comparison with blood plasma", "solutions, with a reduced level of albumins in comparison with blood plasma", "solutions with a reduced concentration of ions in comparison with blood plasma", "solutions with a reduced concentration of cations in comparison with blood plasma", "solutions with a reduced concentration of anions in comparison with blood plasma", "solutions with a reduced level of hydrogen ions in comparison with blood plasma"], "ans": 2}, {"q": "Which is not true for the buffer systems of the blood?", "opts": ["bicarbonate buffer system", "phosphate buffer system", "protein buffer system", "ammonia buffer system", "hemoglobin buffer system"], "ans": 3}, {"q": "Which buffer system is the most powerful?", "opts": ["bicarbonate buffer system", "phosphate buffer system", "protein buffer system", "ammonia buffer system", "hemoglobin buffer system"], "ans": 4}, {"q": "What is not characteristic of the red blood cell?", "opts": ["no nuclear", "positive charge of the outer surface of the membrane", "cell biconcave", "low membrane permeability for potassium and sodium cations", "high permeability for bicarbonate anions and chlorine anions"], "ans": 1}, {"q": "Increasing the content of any organic products in the blood leads to an increase in ESR?", "opts": ["albumins", "hemoglobin", "low density lipoproteins", "high-density lipoproteins", "fibrinogen"], "ans": 4}, {"q": "Increasing the content of any organic products in the blood leads to an increase in ESR?", "opts": ["albumins", "hemoglobin", "low density lipoproteins", "high-density lipoproteins", "globulins"], "ans": 4}, {"q": "What is the value of ESR in women normally in mm/h?", "opts": ["1-5", "1-10", "2-10", "2-15", "10-15", "12-18"], "ans": 3}, {"q": "What is the normal lipolytic coefficient (the ratio of cholesterol and lecithin in the erythrocyte membrane)?", "opts": ["1,0", "0,9", "0,8", "0,75", "0,7"], "ans": 1}, {"q": "What is normal total protein content in the blood plasma (g/l)?", "opts": ["3,0-3,3", "25-30", "30-34", "37-41", "67-75"], "ans": 4}, {"q": "What is normal content of fibrinogen in the blood plasma (g/l)?", "opts": ["3,0-3,3", "25-30", "30-34", "37-41", "67-75"], "ans": 0}, {"q": "What is normal albumin content in the blood plasma (g/l)?", "opts": ["3,0-3,3", "20-25", "25-04", "37-41", "67-75"], "ans": 3}, {"q": "What function of blood is protective?", "opts": ["respiratory", "nutrient", "production of antibodies", "excretory", "transport of biologically active substances", "the heat transfer"], "ans": 2}, {"q": "What are the limits of fluctuations in the number of red blood cells in the blood sample in normal men (x 10 to the 12th degree)?", "opts": ["2.5-3.6", "3.7-4.7", "4.0-5.0", "4.5-5.5", "5.5-6.5"], "ans": 3}, {"q": "What are the limits of fluctuations in the number of red blood cells in the blood sample in the norm in women (x 10 to the 12th degree)?", "opts": ["2.5-3.6", "3.7-4.7", "4.0-5.0", "4.5-5.5", "5.5-6.5"], "ans": 1}, {"q": "The process of formation of new red blood cells, which occurs in the bone marrow is called:", "opts": ["myelopoiesis", "leucopoiesis", "erythropoiesis", "thrombopoiesis", "lymphopoiesis"], "ans": 2}, {"q": "The process of formation of new platelets that occurs in the bone marrow is called:", "opts": ["myelopoiesis", "leucopoiesis", "erythropoiesis", "thrombopoiesis", "lymphopoiesis"], "ans": 3}, {"q": "The process of formation of new leukocytes, which occurs in the bone marrow is called:", "opts": ["myelopoiesis", "leucopoiesis", "erythropoiesis", "thrombopoiesis", "lymphopoiesis"], "ans": 1}, {"q": "The process of lymphocyte formation that occurs in the bone marrow is called:", "opts": ["myelopoiesis", "leucopoiesis", "erythropoiesis", "thrombopoiesis", "lymphopoiesis"], "ans": 4}, {"q": "The process of maturation of granulocytes and monocytes is called:", "opts": ["myelopoiesis", "leucopoiesis", "erythropoiesis", "thrombopoiesis", "lymphopoiesis"], "ans": 0}, {"q": "Blood picture, which is characterized by an increase in the number of red blood cells called:", "opts": ["leukopenia", "leukocytosis", "erythropoiesis", "erythrocytosis", "anemia"], "ans": 3}, {"q": "Blood picture, characterized by a decrease in the number of red blood cells called:", "opts": ["leukopenia", "leukocytosis", "erythropoiesis", "erythrocytosis", "erythropenia"], "ans": 4}, {"q": "The picture of blood, characterized by an increase in the number of leukocytes is called:", "opts": ["leukopenia", "leukocytosis", "erythropoiesis", "erythrocytosis", "anemia"], "ans": 1}, {"q": "The picture of blood, characterized by a decrease in the number of leukocytes is called:", "opts": ["leukopenia", "leukocytosis", "erythropoiesis", "erythrocytosis", "anemia"], "ans": 0}, {"q": "Blood picture, characterized by a decrease in the number of platelets called:", "opts": ["thrombocytopenia", "leukocytosis", "thrombocytosis", "erythrocytosis", "anemia"], "ans": 0}, {"q": "The ability of red blood cells to settle is characterized by the term:", "opts": ["ESR", "hematocrit", "plasticity", "erythrocytosis", "anemia"], "ans": 0}, {"q": "The ability of red blood cells to reversible deformation is characterized by the term:", "opts": ["ESR", "hematocrit", "plasticity", "erythrocytosis", "anemia"], "ans": 2}, {"q": "The ability of red blood cells to stick  is characterized by the term:", "opts": ["agglutination", "hematocrit", "plasticity", "erythrocytosis", "anemia"], "ans": 0}, {"q": "The ability of red blood cells to destruction is characterized by the term:", "opts": ["hemolysis", "hematocrit", "plasticity", "erythrocytosis", "anemia"], "ans": 0}, {"q": "The ability of platelets to stick with each other is characterized by the term:", "opts": ["aggregation", "adhesion", "plasticity", "erythrocytosis", "anemia"], "ans": 0}, {"q": "The ability of platelets to adhere to the damaged vascular wall is characterized by the term:", "opts": ["aggregation", "adhesion", "plasticity", "erythrocytosis", "anemia"], "ans": 1}, {"q": "The ability of platelets to rapid destruction with the release of platelet coagulation factors is characterized by the term:", "opts": ["aggregation", "adhesion", "plasticity", "erythrocytosis", "viscous metamorphosis"], "ans": 4}, {"q": "The ability of platelets to adhesion provides one of the important functions of the blood, which is called:", "opts": ["hemostatic", "homeostatic", "trophic", "buffer", "transport"], "ans": 0}, {"q": "The ability of platelets to aggregate provides one of the important functions of the blood which is called:", "opts": ["hemostatic", "homeostatic", "trophic", "buffer", "transport"], "ans": 0}, {"q": "The ability of red blood cells to transport O2 provides one of the important functions of the blood, which is called:", "opts": ["hemostatic", "homeostatic", "trophic", "buffer", "transport"], "ans": 4}, {"q": "The ability of leukocytes to phagocytose provides a function:", "opts": ["protective", "homeostatic", "trophic", "buffer", "transport"], "ans": 0}, {"q": "What is the content of hemoglobin in the blood sample of a healthy man in the normal (g/l)?", "opts": ["90-100", "110-130", "120-140", "130-160", "140-170"], "ans": 3}, {"q": "What is the content of hemoglobin in the blood sample of a healthy woman is normal (g/l)?", "opts": ["90-100", "110-130", "120-140", "130-160", "140-170"], "ans": 2}, {"q": "What red blood cells are called hypochromic?", "opts": ["containing a reduced amount of carbon dioxide", "containing a reduced amount of oxygen", "containing a reduced amount of hemoglobin", "having a size below average", "having a low lipolytic coefficient"], "ans": 2}, {"q": "Where are mainly synthesized erythropoietins (90%)?", "opts": ["in the kidneys", "in the red bone marrow", "in the liver", "in the spleen", "in lymph nodes"], "ans": 0}, {"q": "What factor leads to a sharp increase in the production of erythropoietins?", "opts": ["increased renal blood flow", "reducing the content of sodium ions in the tubular liquid", "increasing the tone of the parasympathetic system", "reduction of thyroid hormones in the blood (thyroxine, triiodothyronine)", "hypoxia of the kidney"], "ans": 4}, {"q": "What are the limits of fluctuations in the number of leukocytes in the blood sample in the normal (x 10 to the 9th degree)?", "opts": ["3-5", "3-6", "4-6", "4-9", "5-10"], "ans": 3}, {"q": "What is the content of neutrophils in accordance with the leukocyte formula of blood in the normal (%)?", "opts": ["22-26", "34-43", "40-45", "46-76", "52-84"], "ans": 3}, {"q": "What function does not involve the white blood cells?", "opts": ["phagocytic", "regenerative", "production of antibodies", "transport", "stabilization of acid-base balance in blood"], "ans": 4}, {"q": "What is the main function of monocytes in the focus of inflammation?", "opts": ["phagocytosis", "isolation of antibodies to pathogens", "activation of neutrophils", "activation of basophils", "histamine selection"], "ans": 0}, {"q": "Reducing the osmotic pressure of the blood leads to a change in blood cells which is called:", "opts": ["aggregation", "adhesion", "plasticity", "erythrocytosis", "hemolysis"], "ans": 4}, {"q": "Erythropoietin secretion mainly occurs in:", "opts": ["livers", "kidneys", "pituitary", "hypothalamus", "sex gland"], "ans": 1}, {"q": "The main organ synthesizing plasma coagulation factors is:", "opts": ["livers", "kidneys", "pituitary", "hypothalamus", "sex gland"], "ans": 0}, {"q": "The main organ synthesizing heparin is:", "opts": ["livers", "kidneys", "pituitary", "hypothalamus", "sex gland"], "ans": 0}, {"q": "The main organ synthesizing antithrombin III is:", "opts": ["livers", "kidneys", "pituitary", "hypothalamus", "sex gland"], "ans": 0}, {"q": "The main organ synthesizes fibrinogen is:", "opts": ["livers", "kidneys", "pituitary", "hypothalamus", "sex gland"], "ans": 0}, {"q": "The main organ synthesizing prothrombin is:", "opts": ["livers", "kidneys", "pituitary", "hypothalamus", "sex gland"], "ans": 0}, {"q": "The main organ where the formation of blood cells is:", "opts": ["livers", "kidneys", "pituitary", "marrow", "spleen"], "ans": 3}, {"q": "The main organ where the destruction of red blood cells is:", "opts": ["liver", "kidneys", "pituitary", "marrow", "spleen"], "ans": 4}, {"q": "Coagulation is provided:", "opts": ["cascade process of activation of coagulation factors", "activation of fibrinolysis", "formation of antithrombin III", "elevated erythrocyte sedimentation rate", "hemolysis of red blood cells"], "ans": 0}, {"q": "The anti-clotting function of the blood provides:", "opts": ["cascade process of activation of coagulation factors", "dissolving the clot and restoring the vessel lumen", "maintaining the blood in a liquid state and limiting the spread of the blood clot", "under osmotic pressure", "regulation of erythropoiesis"], "ans": 2}, {"q": "Indicator of vascular-platelet hemostasis is a laboratory test:", "opts": ["blood clotting time", "standard bleeding time", "ESR", "color index", "prothrombin index"], "ans": 1}, {"q": "The mechanisms of vascular-platelet hemostasis include:", "opts": ["prothrombinase formation", "the formation of thrombin", "platelet adhesion", "vasodilatation", "the formation of plasmin"], "ans": 2}, {"q": "The phase of vascular-platelet hemostasis is:", "opts": ["the formation of fibrin", "the formation of thrombin", "erythrocyte sedimentation", "platelet aggregation", "hemolysis"], "ans": 3}, {"q": "The factors of blood clotting include:", "opts": ["heparin", "serotonin", "fibrinolysin", "prothrombin", "plasmin"], "ans": 3}, {"q": "In the first phase of coagulation hemostasis occurs:", "opts": ["synthesis of fibrinogen in the liver", "the formation of fibrin", "retraction of fibrin clot", "the formation of thrombin", "prothrombinase formation"], "ans": 4}, {"q": "As a result of the second phase of coagulation hemostasis occurs:", "opts": ["synthesis of fibrinogen in the liver", "prothrombinase formation", "the formation of fibrin", "retraction of fibrin clot", "the formation of thrombin"], "ans": 4}, {"q": "The following statement applies to vascular-platelet hemostasis:", "opts": ["observed in large vessels", "observed in small vessels", "provided by the activation of Hageman factor", "it is provided by the flow of thromboplastin into the blood", "provided by antihemophilic globulin a"], "ans": 1}, {"q": "The standard bleeding time and clotting time for thrombocytopenia vary as follows:", "opts": ["standard bleeding time is prolonged clotting time is changed a little", "standard blood clotting time is increased bleeding time is changed little", "bleeding time and blood clotting time are increased to the same extent", "standard bleeding time and clotting time remain unchanged", "the time of standard bleeding is sharply reduced, the clotting time is unchanged"], "ans": 0}, {"q": "Prothrombin is formed in:", "opts": ["red bone marrow", "erythrocytes", "livers", "platelets", "stomach"], "ans": 2}, {"q": "The result of the third phase of coagulation hemostasis is:", "opts": ["synthesis of fibrinogen in the liver", "prothrombinase formation", "the formation of thrombin", "the formation of fibrin", "fibrinolysis"], "ans": 3}, {"q": "For of all phases of hemocoagulation, the participation of ions is necessary:", "opts": ["sodium", "potassium", "fluorine", "magnesium", "calcium"], "ans": 4}, {"q": "Specify the correct sequence of processes of coagulation hemostasis:", "opts": ["formation of thrombin, formation of prothrombinase, transformation of fibrinogen into fibrin", "the formation of prothrombinase, the formation of thrombin, conversion of fibrinogen to fibrin", "the conversion of fibrinogen to fibrin, thrombin", "prothrombinase formation, fibrinolysis, thrombin formation, prothrombinase formation", "the formation of prothrombinase the conversion of fibrinogen to fibrin, thrombin"], "ans": 1}, {"q": "Substances that block various phases of blood coagulation are called:", "opts": ["coagulants", "antibodies", "hematopoietic", "antigens", "anticoagulants"], "ans": 4}, {"q": "An anticoagulant is:", "opts": ["heparin", "fibrinolysin", "vitamin K", "calcium chloride", "sodium chloride"], "ans": 0}, {"q": "For determining the erythrocyte sedimentation rate an anticoagulant used:", "opts": ["fibrinogen", "sodium citrate", "plasmin", "calcium chloride", "sodium chloride"], "ans": 1}, {"q": "In mast cells and basophils produced anticoagulant:", "opts": ["plasmin", "heparin", "thrombin", "thromboplastin", "hirudin"], "ans": 1}, {"q": "In a patient with hemophilia:", "opts": ["standard bleeding time increased, blood clotting time changed little", "the time of blood clotting is increased, the time of standard bleeding does not change", "to the same extent, both are increased", "both are within normal limits", "standard bleeding and blood clotting time is significantly reduced"], "ans": 1}, {"q": "Agglutinogens are part of:", "opts": ["plasma", "leukocytes", "erythrocytes", "neutrophil'", "platelets"], "ans": 2}, {"q": "The main mechanism of hemostasis in small vessels is:", "opts": ["endothelial", "vascular-platelet", "short", "coagulative", "reflex"], "ans": 1}, {"q": "The main mechanism of stopping bleeding in the veins of medium caliber is:", "opts": ["endothelial", "vascular-platelet", "short", "coagulative", "reflex"], "ans": 3}, {"q": "Vascular-platelet hemostasis is provided by the presence in the blood:", "opts": ["endothelial factors", "platelets", "leukocytes", "erythrocytes", "calcium ion"], "ans": 1}, {"q": "Vascular-platelet stage of hemostasis leads to the formation of:", "opts": ["endothelial factors", "white blood clot (platelet plug)", "fibrin clot", "urokinase", "prothrombinase activation"], "ans": 1}, {"q": "The external pathway of activation of the coagulation stage of hemostasis begins:", "opts": ["damage to tissues and vascular wall", "formation of thrombin in the blood", "dissolution of fibrin clot", "formation of blood plasmin", "prothrombinase activation"], "ans": 0}, {"q": "Coagulation stage of hemostasis leads to the formation of:", "opts": ["endothelial factors", "white blood clot( platelet plug)", "fibrin clot", "increased levels of urokinase", "prothrombinase activation"], "ans": 2}, {"q": "The formation of prothrombinase at the stage of coagulation hemostasis provides:", "opts": ["viscous metamorphosis of platelets", "platelet adhesion and aggregation", "activation of fibrinolysis system", "transformation of prothrombin to thrombin", "transformation of fibrinogen to fibrin"], "ans": 3}, {"q": "What are the main functions of blood:", "opts": ["trophic", "transport", "protective", "regulatory", "all of the above"], "ans": 4}, {"q": "What are the main functions of plasma:", "opts": ["trophic", "transport", "protective", "regulatory", "all of the above"], "ans": 4}, {"q": "What are the main functions of lymph:", "opts": ["trophic", "transport", "protective", "regulatory", "all of the above"], "ans": 4}, {"q": "The pH value in arterial blood is:", "opts": ["pH 5", "pH 3", "pH 7.4", "pH 1.0", "pH 6.0"], "ans": 2}, {"q": "The pH value in venous blood is:", "opts": ["pH 5", "pH 3", "pH 7,4", "pH 1,0", "pH 6,0"], "ans": 2}, {"q": "Blood loss in the body provides:", "opts": ["violation of trophic tissue nutrients", "increased blood pressure", "hypoxia of the tissues", "blood clotting is disturbed", "blood pH decreases"], "ans": 2}, {"q": "Blood loss changes the parameter of homeostasis:", "opts": ["Ponc", "the level of glucose in the blood", "pH", "nutrient levels in the blood", "blood volume"], "ans": 4}, {"q": "The normal number of leukocytes in the blood is:", "opts": ["4-5 x1012 /l", "180-400x 106 /l", "6-8x106 / l", "10-15 x106 /l", "39-47 x1012 /l"], "ans": 2}, {"q": "The normal number of red blood cells in the blood of men is:", "opts": ["4-5 x1012 /l", "180-400x 106 /l", "4-11x106 / l", "10-15 x106 /l", "39-47 x1012 /l"], "ans": 0}, {"q": "The normal number of platelets in the blood is:", "opts": ["4-5 x1012 /l", "180-400x 106 /l", "4-11x106 / l", "10-15 x106 /l", "39-47 x1012 /l"], "ans": 1}, {"q": "The normal number of red blood cells in women is:", "opts": ["4-5 x1012 /l", "180-400x 106 /l", "4-11x106 / l", "10-15 x106 /l", "39-47 x1012 /l"], "ans": 4}, {"q": "Blood serum is different from blood plasma, the fact that it:", "opts": ["there is no fibrinogen", "no shaped elements", "no albumins", "no globulins", "no antibodies"], "ans": 0}, {"q": "Blood plasma is different from blood serum:", "opts": ["the content of fibrinogen in the plasma unlike serum", "absence of fibrinogen in plasma as opposed to serum", "the presence of albumins in plasma as opposed to serum", "the content of plasminogen in the plasma, unlike serum", "different P OSM"], "ans": 0}, {"q": "Plasma proteins affect the homeostatic blood index:", "opts": ["P onc", "the level of glucose in the blood", "blood temperature", "nutrient levels in the blood", "blood volume"], "ans": 0}, {"q": "Select the term corresponding to the name of the compound with hemoglobin O2:", "opts": ["oxyhemoglobin", "ESR", "hematocrit", "the amount of hemoglobin", "carboxihemoglobin"], "ans": 0}, {"q": "Select the term corresponding to the name of the connection of hemoglobin with CO2:", "opts": ["oxyhemoglobin", "ESR", "hematocrit", "the amount of hemoglobin", "carbohemoglobin"], "ans": 4}, {"q": "The hematocrit of blood in a norm is:", "opts": ["01-2 g/l", "40-45", "130-160g/l", "80-120 g/l", "120-140 g/l"], "ans": 1}, {"q": "A solution having the same osmotic pressure with blood is called:", "opts": ["electrolytic", "colloidal", "isotonic", "hypertonic", "hypotonic"], "ans": 2}, {"q": "A solution with a higher osmotic pressure than the osmotic blood pressure is called:", "opts": ["electrolytic", "colloidal", "isotonic", "hypertonic", "hypotonic"], "ans": 3}, {"q": "A solution with a lower osmotic pressure than the osmotic blood pressure is called:", "opts": ["electrolytic", "colloidal", "isotonic", "hypertonic", "hypotonic"], "ans": 4}, {"q": "A solution with a lower osmotic pressure than the osmotic blood pressure causes in the human blood:", "opts": ["mechanical hemolysis", "the biological hemolysis", "osmotic hemolysis", "chemical hemolysis", "thermal hemolysis"], "ans": 2}, {"q": "When the blood sample is shaken, the destruction of red blood cells occurs, which is called:", "opts": ["mechanical hemolysis", "the biological hemolysis", "osmotic hemolysis", "chemical hemolysis", "thermal hemolysis"], "ans": 0}, {"q": "When the blood is frozen, the destruction of red blood cells occurs, which is called:", "opts": ["mechanical hemolysis", "the biological hemolysis", "osmotic hemolysis", "chemical hemolysis", "thermal hemolysis"], "ans": 4}, {"q": "In the presence of an artificial valve in the heart is the destruction of red blood cells, which is called:", "opts": ["mechanical hemolysis", "the biological hemolysis", "osmotic hemolysis", "chemical hemolysis", "thermal hemolysis"], "ans": 0}, {"q": "The introduction of chemicals into the blood may destroy red blood cells, which is called:", "opts": ["mechanical hemolysis", "the biological hemolysis", "osmotic hemolysis", "chemical hemolysis", "thermal hemolysis"], "ans": 3}, {"q": "Granulocytes include:", "opts": ["Neutrophils, eosinophils, basophils", "monocytes", "T-lymphocytes, B-lymphocytes", "platelets", "erythrocytes, reticulocytes"], "ans": 0}, {"q": "The agranulocytes are:", "opts": ["neutrophils, eosinophils, basophils", "monocytes, T-lymphocytes, B-lymphocytes", "platelets", "erythrocytes", "reticulocytes"], "ans": 1}, {"q": "The participation of T-lymphocytes in protective reactions of the body forms:", "opts": ["leukopenia", "leukocytosis", "cellular immunity", "hemolysis", "humoral immunity"], "ans": 2}, {"q": "Participation of B-lymphocytes in the protective reactions of the body provides:", "opts": ["leukopenia", "leukocytosis", "cellular immunity", "hemolysis", "humoral immunity"], "ans": 4}, {"q": "Eosinophils carry out the protective function of the blood, taking part in:", "opts": ["allergic reactions of the body", "immunological reactions of the body", "inflammatory reaction", "processes of coagulation and fibrinolysis", "all of the above"], "ans": 4}, {"q": "Basophils carry out the protective function of the blood, participating in:", "opts": ["allergic reactions of the body", "immunological reactions of the body", "inflammatory reaction", "processes of coagulation and fibrinolysis", "all of the above"], "ans": 4}, {"q": "Monocytes carry out the protective function of the blood, participating in:", "opts": ["allergic reactions of the body", "immunological reactions of the body", "inflammatory reaction", "processes of coagulation and fibrinolysis", "all of the above"], "ans": 4}, {"q": "Neutrophils carry out the protective function of the blood, participating in:", "opts": ["allergic reactions of the body", "immunological reactions of the body", "inflammatory reaction", "processes of coagulation and fibrinolysis", "all of the above"], "ans": 4}, {"q": "Fibrinolysis is:", "opts": ["dissolving the clot and restoring the vessel lumen", "restoration of the damaged vascular wall", "the preservation of the liquid state of the blood", "maintaining the parameters of the body's liquid environment", "maintaining the volume of circulating blood due to the formation of a blood clot"], "ans": 0}, {"q": "The process of stopping bleeding is called cascade due to the fact that the basis of coagulation hemostasis is:", "opts": ["formation of a complex of factors", "a chain of sequential activation of clotting factors", "activated thrombin", "activation of antithrombin III", "damage of the vessel wall"], "ans": 1}, {"q": "The factor contributing to the transformation of prothrombin to thrombin is:", "opts": ["prothrombinase formation", "chain of sequential activation of clotting factors", "ions Ca", "activation of antithrombin III", "damage of the vessel wall"], "ans": 0}, {"q": "Thrombin during coagulation, provides:", "opts": ["the formation of prothrombinase", "a chain of sequential activation of clotting factors", "the formation of a white thrombus", "activation of antithrombin III", "the formation of fibrin"], "ans": 4}, {"q": "As a result of blood clotting, a blood clot is formed, which is further subjected to:", "opts": ["retraction and fibrinolysis", "activated by clotting factors", "polymerizations", "hypercoagulations", "hypocoagulations"], "ans": 0}, {"q": "Antithrombin III is a blood substances that:", "opts": ["promotes thrombocytopoiesis", "inhibits the activity of the coagulation system", "increases the activity of the coagulation system", "stimulates erythropoiesis", "promotes regeneration of the vascular wall"], "ans": 1}, {"q": "The anticoagulation system includes substances called:", "opts": ["anticoagulants", "pancreatic enzyme", "coagulation factor", "humoral factor", "platelet factors"], "ans": 0}, {"q": "The activity of the anti-coagulation system is provided by substances:", "opts": ["heparin, antithrombin III", "thrombin, fibrin", "kallikrein", "plasmin", "urokinase"], "ans": 0}, {"q": "Activity of fibrinolysis system:", "opts": ["heparin, antithrombin III", "thrombin, fibrin", "kallikrein", "plasminogen, urokinase", "immunoglobulins"], "ans": 3}, {"q": "Primary anti-coagulation system provides:", "opts": ["maintenance of blood in a liquid state due to natural anticoagulants", "limiting the spread of blood clots during the process of stopping bleeding", "proteolytic lysis of fibrin", "restoration of the vascular wall", "synthesis and release of coagulation factors into the bloodstream"], "ans": 0}, {"q": "The secondary anti-coagulation system provides:", "opts": ["maintenance of blood in a liquid state due to natural anticoagulants", "limiting the spread of blood clots during the process of stopping bleeding", "proteolytic lysis of fibrin", "restoration of the vascular wall", "synthesis and release of coagulation factors into the bloodstream"], "ans": 1}, {"q": "The system of fibrinolysis provides:", "opts": ["maintenance of blood in a liquid state due to natural anticoagulants", "limiting the spread of blood clots during the process of stopping bleeding", "proteolytic lysis of fibrin", "restoration of the vascular wall", "the activation of coagulation factors, with subsequent formation of thrombus"], "ans": 2}, {"q": "Heparin is synthesized carried out:", "opts": ["in the liver", "basophilic blood and tissue cells", "fat cells of connective tissue", "in the kidneys", "all of the above"], "ans": 4}, {"q": "The mechanism of action of antithrombin III is carried out by:", "opts": ["inhibition of liver enzymes", "inhibition of coagulation factors", "inhibition of mast cells", "activation of coagulation factors", "activation of plasminogen"], "ans": 1}, {"q": "The mechanism of action of heparin is carried out by:", "opts": ["inhibition of liver enzymes", "inhibition of prothrombinase formation", "inhibition of mast cells", "activation of coagulation factors", "activation of plasminogen"], "ans": 1}, {"q": "Antithrombin III and heparin are:", "opts": ["inhibitors of liver enzymes", "anticoagulants of direct action", "plasminogen activators", "vitamin K - dependent coagulation factors", "platelet factors coagulation"], "ans": 1}, {"q": "The secondary inhibitors that slow down the clotting process include:", "opts": ["antithrombin III and heparin", "factor Castle", "plasminogen", "urokinase", "fibrin, factor Va, factor XIa"], "ans": 4}, {"q": "Fibrinolysis is activated under certain conditions:", "opts": ["in the formation of a blood clot", "when increasing the activity of the anti-coagulation system", "with a decrease in the activity of the coagulation system", "the stimulation of erythropoiesis", "during regeneration of the vascular wall"], "ans": 0}, {"q": "The mechanism of action of plasmin is:", "opts": ["inhibition of liver enzymes", "inhibition of prothrombinase formation", "inhibition of mast cells", "activation of coagulation factors", "the lysis of fibrin"], "ans": 4}, {"q": "Plasmin is formed from:", "opts": ["prothrombinases", "plasminogen", "mast cell", "coagulation factor", "fibrin's"], "ans": 1}, {"q": "The conversion of plasminogen into plasmin occurs under the influence of:", "opts": ["protrombinazy, ATPase", "urokinase, streptokinase, staphylokinase", "mast cell", "coagulation factor", "fibrin, prothrombinase"], "ans": 1}, {"q": "The basis of blood group is:", "opts": ["different antigenic characteristics of blood cells", "different types of leukocytes", "presence of mast cells", "activation of coagulation factors", "activation of fibrin"], "ans": 0}, {"q": "Antigens A and B are called:", "opts": ["agglutinogens", "agglutinins", "fibrinolysins", "enzymes", "leukotrienes"], "ans": 0}, {"q": "Antibodies alpha and beta are called:", "opts": ["agglutinogens", "agglutinins", "fibrinolysins", "enzymes", "leukotrienes"], "ans": 1}, {"q": "Antibodies alpha and beta, determining the group of blood on the AB0 system are:", "opts": ["on the surface of red blood cells", "in blood plasma", "in the lymph", "in cerebrospinal fluid", "on the surface of enterocytes"], "ans": 1}, {"q": "The same antigens and antibodies in the blood of the same person:", "opts": ["occur in 85% of people", "occur in 15% of people", "rare", "never meet", "occur in 5% of people"], "ans": 3}, {"q": "Meeting of the same antigens and antibodies in the blood of the same person:", "opts": ["causes the development of agglutination reaction", "causes an allergic reaction", "causes the development of an inflammatory reaction", "it activates the process of fibrinolysis", "causes activation of antithrombin III"], "ans": 0}, {"q": "For I blood group AB0 typical:", "opts": ["the presence of antigens A and B in blood plasma", "the presence of antigens A and B on the surface of red blood cells", "the presence of antigens A on the surface of red blood cells", "the presence of B antigens on the surface of red blood cells", "no antigens on the surface of red blood cells"], "ans": 4}, {"q": "For the II blood group AB0 typical:", "opts": ["the presence of antigens A and B in blood plasma", "the presence of antigens A and B on the surface of red blood cells", "the presence of antigen A on the surface of red blood cells", "the presence of B antigens on the surface of red blood cells", "no antigens A and B on the surface of red blood cells"], "ans": 2}, {"q": "For the III blood group AB0 typical:", "opts": ["the presence of antigens A and B in blood plasma", "the presence of antigens A and B on the surface of red blood cells", "the presence of antigens A on the surface of red blood cells", "the presence of antigen B on the surface of red blood cells", "no antigens A and B on the surface of red blood cells"], "ans": 3}, {"q": "For IV blood group AB0 typical:", "opts": ["the presence of antigens A and B in blood plasma", "the presence of antigens A and B on the surface of red blood cells", "the presence of antigens A on the surface of red blood cells", "the presence of b antigens on the surface of red blood cells", "no antigens A and B on the surface of red blood cells"], "ans": 1}, {"q": "Rh (+) blood group is characterized by:", "opts": ["the presence of antigens A and B in blood plasma", "the presence of antigens A and B on the surface of red blood cells", "the presence of D antigens on the surface of red blood cells", "no D antigens on the surface of red blood cells", "no antigens A and B on the surface of red blood cells"], "ans": 2}, {"q": "Rh (-) blood group is characterized by:", "opts": ["the presence of antigens A and B in blood plasma", "the presence of antigens A and B on the surface of red blood cells", "the presence of D antigens on the surface of red blood cells", "no D antigens on the surface of red blood cells", "no antigens A and B on the surface of red blood cells"], "ans": 3}, {"q": "For I blood group AB0 typical:", "opts": ["the presence of alpha and beta agglutinins in blood plasma", "the presence of alpha and beta agglutinins on the surface of red blood cells", "the presence of alpha agglutinins in blood plasma", "the presence of beta agglutinins in blood plasma", "absence of alpha and beta agglutinins in blood plasma"], "ans": 0}, {"q": "For the II blood group AB0 typical:", "opts": ["the presence of alpha and beta agglutinins in blood plasma", "the presence of alpha and beta agglutinins on the surface of red blood cells", "the presence of alpha agglutinins in blood plasma", "the presence of beta agglutinins in blood plasma", "absence of alpha and beta agglutinins in blood plasma"], "ans": 3}, {"q": "For the III blood group AB0 typical:", "opts": ["the presence of alpha and beta agglutinins in blood plasma", "the presence of alpha and beta agglutinins on the surface of red blood cells", "the presence of alpha agglutinins in blood plasma", "the presence of beta agglutinins in blood plasma", "absence of alpha and beta agglutinins in blood plasma"], "ans": 2}, {"q": "For IV blood group AB0 typical:", "opts": ["the presence of alpha and beta agglutinins in blood plasma", "the presence of alpha and beta agglutinins on the surface of red blood cells", "the presence of alpha agglutinins in blood plasma", "the presence of beta agglutinins in blood plasma", "absence of alpha and beta agglutinins in blood plasma"], "ans": 4}, {"q": "For IV blood group Rh (+) is characteristic:", "opts": ["the presence of antigens A , B, D in blood plasma", "the presence of antigens A and D on the surface of red blood cells", "the presence of antigens A, B, D on the surface of red blood cells", "the presence of antigens B and D on the surface of red blood cells", "the presence of only antigen D on the surface of red blood cells"], "ans": 2}, {"q": "For IV blood АВ0 Rh (-) typical:", "opts": ["the presence of antigens A ,B, D in blood plasma", "the presence of antigens A and D on the surface of red blood cells", "the presence of antigens A, B on the surface of red blood cells", "the presence of antigens B and D on the surface of red blood cells", "the presence of only antigen D on the surface of red blood cells"], "ans": 2}, {"q": "For group III the blood system АВ0 Rh (-) typical:", "opts": ["the presence of antigens A ,B, D in blood plasma", "the presence of antigen B on the surface of red blood cells", "the presence of antigens A, B, D on the surface of red blood cells", "the presence of antigens B and D on the surface of red blood cells", "the presence of only antigen D on the surface of red blood cells"], "ans": 1}, {"q": "For group III blood system AB0 Rh (+) is characterized by:", "opts": ["the presence of antigens A , B, D in blood plasma", "the presence of antigens A and D on the surface of red blood cells", "the presence of antigens A, B, D on the surface of red blood cells", "the presence of antigens B and D on the surface of red blood cells", "the presence of only antigen D on the surface of red blood cells"], "ans": 3}, {"q": "For group II blood system AB0 Rh (+) is characterized by:", "opts": ["the presence of antigens A ,B, D in blood plasma", "the presence of antigens A and D on the surface of red blood cells", "the presence of antigens A, B, D on the surface of red blood cells", "the presence of antigens B and D on the surface of red blood cells", "the presence of only antigen D on the surface of red blood cells"], "ans": 1}, {"q": "For the II blood group system АВ0 Rh (-) typical:", "opts": ["the presence of antigens A ,B, D in blood plasma", "the presence of antigens A and D on the surface of red blood cells", "the presence of antigen A on the surface of red blood cells", "the presence of antigens B and D on the surface of red blood cells", "the presence of only antigen D on the surface of red blood cells"], "ans": 2}, {"q": "For I blood group system АВ0 Rh (-) typical:", "opts": ["the presence of antigens A ,B, D in blood plasma", "the presence of antigens A and D on the surface of red blood cells", "the presence of antigens A, B, D on the surface of red blood cells", "the presence of antigens B and D on the surface of red blood cells", "no antigens on the surface of red blood cells"], "ans": 4}, {"q": "For I blood group system АВ0 Rh (+) is characterized by:", "opts": ["the presence of antigens A ,B, D in blood plasma", "the presence of antigens A and D on the surface of red blood cells", "the presence of antigens A, B, D on the surface of red blood cells", "the presence of antigens B and D on the surface of red blood cells", "the presence of only antigen D on the surface of red blood cells"], "ans": 4}, {"q": "The agglutination reaction can occur with incompatible blood transfusion, so it is necessary:", "opts": ["to determine the blood group of the recipient on the system AB0 and Rh factor", "determine the blood group of the donor system AB0 and Rh factor", "bio-compatibility test", "individual compatibility test", "do all of the above"], "ans": 4}, {"q": "In case of a single blood transfusion, the volume should not exceed:", "opts": ["200 ml", "150 ml", "1500 ml", "15-20 ml", "500 ml"], "ans": 0}, {"q": "To conduct a sample for individual compatibility, the recipient is transfused with donor blood in the amount of:", "opts": ["5-7 ml", "10-15ml", "1500 ml", "15-20 ml", "500 ml"], "ans": 1}, {"q": "A test for individual compatibility with blood transfusion is carried out in order to:", "opts": ["identify the coagulation factors", "identify the same antibodies and antigens in the blood of the donor and recipient's", "identify inflammatory reactions in the donor's body", "identify inflammatory reactions in the recipient's body", "to determine erythrocyte sedimentation rate"], "ans": 1}, {"q": "When blood transfusion tests are carried out for compatibility, this is done in order to:", "opts": ["identify the coagulation factors", "to prevent the agglutination and the development of blood transfusion shock", "identify inflammatory reactions in the donor's body", "identify inflammatory reactions in the recipient's body", "determine the rate of erythrocyte sedimentation"], "ans": 1}, {"q": "To determine the group of blood used:", "opts": ["synthetic zoliclone", "chemical reagent", "gemometr Sali", "spectrophotometry", "glucometer"], "ans": 0}, {"q": "The blood group I system АВ0 contains:", "opts": ["agglutinogen B and agglutinin alpha", "agglutinogen A and agglutinin beta", "agglutinogens A and B", "agglutinogen B and agglutinin alpha", "agglutinins alpha and beta"], "ans": 4}, {"q": "The blood group II system contains АВ0:", "opts": ["agglutinogen B and agglutinin alpha", "agglutinogen A and agglutinin beta", "agglutinogens A and B", "agglutinogen A and agglutinin alpha", "agglutinins alpha and beta"], "ans": 1}, {"q": "The III blood group system contains АВ0:", "opts": ["agglutinogen B and agglutinin alpha", "agglutinogen A and agglutinin beta", "agglutinogens A and B", "agglutinogen A and B and agglutinin alpha", "agglutinins alpha and beta"], "ans": 0}, {"q": "IV blood group system contains АВ0:", "opts": ["agglutinogen B and agglutinin alpha", "agglutinogen A and agglutinin beta", "agglutinogens A and B", "agglutinogen A and B and agglutinin alpha", "agglutinins alpha and beta"], "ans": 2}, {"q": "Zoliclon anti-A is an artificial serum containing:", "opts": ["agglutinins beta", "fibrinogen", "agglutinins alpha", "anti-rhesus agglutinins", "calmodulin"], "ans": 2}, {"q": "Zoliclon anti-B is an artificial serum containing:", "opts": ["agglutinins beta", "fibrinogen", "agglutinins alpha", "anti-rhesus agglutinins", "calmodulin"], "ans": 0}, {"q": "At the first erroneous transfusion of 250 ml of donor Rh-positive blood to the recipient with Rh-negative blood occurs:", "opts": ["acidosis", "coagulation", "formation of anti-rhesus agglutinins to the Rh antigen", "vascular-platelet hemostasis", "alkalosis"], "ans": 2}, {"q": "When repeated erroneous transfusion of 250 ml of donor Rh-positive blood to the recipient with Rh-negative blood occurs:", "opts": ["acidosis", "bleeding", "formation of anti-rhesus agglutinins to the Rh- antigen", "vascular-platelet hemostasis", "hemo-transfusion shock"], "ans": 4}, {"q": "When does the agglutination reaction occur?", "opts": ["At the meeting of agglutinogen A and agglutinin alpha", "At the meeting of agglutinogen B and agglutinin alpha", "At the meeting of the agglutinogens A and beta", "At the meeting of agglutinogen Rh and agglutinin beta", "At the meeting, the Rh agglutinogen and agglutinin alpha1", "The Rh - conflict in the mother-fetus system is possible:", "at the first pregnancy, when the mother's blood is RH positive and the fetus RH-negative", "at the second pregnancy, when the mother's blood is RH negative and the fetus RH positive", "at the first pregnancy, when the mother's blood is RH-negative, and the fetus is RH-positive", "at the first pregnancy, when the mother's blood and the fetus of the fourth group is Rh positive", "at the second pregnancy, when the mother's blood is RH-positive, the father's RH-negative, and the fetus is RH-positive"], "ans": 1}, {"q": "Agglutination was observed with anti-B and  anti-D and negative with anti-A Which group does the blood belong to?", "opts": ["the first (alpha, beta) Rh-positive", "the second A(beta) Rh-negative", "third B (alpha) Rh-positive", "fourth AB (0) Rh-positive", "the second A(beta) Rh-positive"], "ans": 2}, {"q": "Agglutination was observed with anti-A and negative with anti-B and anti-D Which group does the blood belong to?", "opts": ["the first (alpha, beta) Rh-positive", "the second A(beta) Rh-negative", "third B(alpha) Rh-positive", "fourth AB (0) Rh-positive", "the second A(beta) Rh-positive"], "ans": 1}, {"q": "Agglutination was observed with zoliclone anti-A, anti- B anti-D Which group does the blood belong to?", "opts": ["the first (alpha, beta) Rh-positive", "the second A(beta) Rh-negative", "the third B(alpha) Rh-positive", "the fourth AB (0) Rh-positive", "the second A(beta) Rh-positive"], "ans": 3}, {"q": "Agglutination was observed with anti-B and negative with zoliclone anti-A and anti-D Which group does the blood belong to?", "opts": ["the first (alpha, beta) Rh-positive", "the second A(beta) Rh-negative", "third B(alpha) Rh-negative", "fourth AB (0) Rh-positive", "the second A(beta) Rh-positive"], "ans": 2}, {"q": "Agglutination was not observed with zoliclone anti-A and B The definition of Rh factor by using zoliclone anti-D showed the presence of agglutination.  Which group does the blood belong to?", "opts": ["the first (alpha, beta) Rh-positive", "the second A(beta) Rh-negative", "third B(alpha) Rh-negative", "fourth AB (0) Rh-positive", "the second A(beta) Rh-positive"], "ans": 0}, {"q": "Agglutination was observed with zoliclone anti- A, anti- B and anti-D Which group does the blood belong to?", "opts": ["the first (alpha, beta) Rh-positive", "the second A(beta) Rh-negative", "third B(alpha) Rh-negative", "fourth AB (0) Rh-positive", "the second A(beta) Rh-positive"], "ans": 3}, {"q": "List all phases of vascular-platelet hemostasis:", "opts": ["Adhesion, aggregation, retraction", "Vasoconstriction, adhesion, aggregation, retraction", "Hemolysis, adhesion, retraction", "Vasoconstriction, adhesion, synthesis of fibrinogen", "Vasoconstriction, formation of blood protrombinazy, retraction"], "ans": 1}, {"q": "What is platelet aggregation?", "opts": ["compaction of platelet thrombus", "adhesion of platelets to the site of injury", "the dissolution of a blood clot", "gluing platelets with each other and the formation of platelet thrombus", "the transfer of the fibrin monomer to fibrin polymer"], "ans": 3}, {"q": "What is adhesion?", "opts": ["compaction of platelet thrombus", "adhesion of platelets to the site of injury", "the dissolution of a blood clot", "conversion of plasminogen into plasmin", "the breakdown of fibrin"], "ans": 1}, {"q": "What provides coagulation hemostasis?", "opts": ["dissolving a blood clot", "enzyme transport", "stopping bleeding from small vessels", "conversion of plasminogen into plasmin", "stopping bleeding from large vessels"], "ans": 4}, {"q": "What happens in the first phase of coagulation hemostasis?", "opts": ["synthesis of fibrinogen in the liver", "fibrin formation", "retraction of fibrin clot", "thrombin formation", "prothrombinase formation"], "ans": 4}, {"q": "As a result of the second phase of coagulation hemostasis occurs:", "opts": ["retraction of fibrin clot", "fibrin formation", "increase in prothrombin index", "thrombin formation", "the dissolution of a blood clot"], "ans": 3}, {"q": "As a result of the third phase of coagulation hemostasis occurs:", "opts": ["fibrinolysis", "formation of blood plasminogen activator", "thrombin formation", "fibrin formation", "increase in erythropoiesis"], "ans": 3}, {"q": "What ions are needed for blood clotting?", "opts": ["potassium", "magnesium", "sodium", "calcium", "fluorine"], "ans": 3}, {"q": "Specify the correct sequence of processes of coagulation hemostasis:", "opts": ["formation of thrombin, formation of prothrombinase, transformation of fibrinogen into fibrin", "the formation of prothrombinase, the formation of thrombin, conversion of fibrinogen to fibrin", "transformation of fibrinogen into fibrin, thrombin formation, prothrombinase formation", "fibrinolysis, the formation of thrombin, formation of prothrombinase", "the formation of prothrombinase, the conversion of fibrinogen to fibrin, thrombin"], "ans": 1}, {"q": "The main function of fibrinolysis is:", "opts": ["securing the blood clot in the vessel", "the restoration of the lumen is clogged by a blood clot vessel", "the conversion of fibrinogen to fibrin", "the formation of prothrombinase", "polymerization of fibrin"], "ans": 1}, {"q": "What substances are the primary anticoagulants?", "opts": ["antithrombin III and heparin", "heparin and plasmin", "stability factor and thrombin", "thromboplastin and vitamin K", "antithrombin III and Hageman factor"], "ans": 0}, {"q": "What substances are secondary anticoagulants?", "opts": ["antithrombin III and heparin", "used coagulation factors", "stability factor and thrombin", "thromboplastin and vitamin K", "antithrombin III and Hageman factor"], "ans": 1}, {"q": "What is the effect of the sympathetic nervous system on blood clotting?", "opts": ["slows down the production of plasma clotting factors", "inhibits the formation of prothrombinase", "activates plasma coagulation factors, causing a hypercoagulable", "accelerates fibrinolysis", "causes thrombocytopenia"], "ans": 2}, {"q": "What is the effect of the parasympathetic nervous system on blood clotting?", "opts": ["accelerates the production of plasma clotting factors", "slows down coagulation, increases blood output of anticoagulants", "activates plasma coagulation factors, causing a hypercoagulable", "accelerates the synthesis of fibrinogen", "enhances platelet aggregation"], "ans": 1}, {"q": "The cause of RH conflict in re-pregnancy may be that:", "opts": ["the blood of a pregnant woman has a group Rh (+), and the fetal blood Rh(-)", "during childbirth, the activity of the blood coagulation system increases", "the blood of a pregnant woman has a group Rh ( - ) and fetal blood Rh(+)", "the blood of a pregnant woman on the AB0 system has I V group, and the blood of the fetus I", "the blood of a pregnant woman AB0 is group I and the fetal blood IV"], "ans": 2}, {"q": "Blood transfusions is important to consider:", "opts": ["blood type of donor according to AB0 and Rh", "the volume of transfused blood", "recipient's blood group according to AB0 and Rh System", "occurrence of complaints during blood transfusion", "all of the above"], "ans": 4}, {"q": "To determine blood groups according to the Rh system:", "opts": ["saline", "plasma-substituting solutions", "synthetic zoliclone anti-A and anti - B", "synthetic zoliclone anti-D", "all of the above"], "ans": 3}, {"q": "In the leukocyte formula, the percentage of neutrophils is:", "opts": ["46-76%", "1-5%", "0-1%", "2-10%", "118-40%"], "ans": 0}, {"q": "In the leukocyte formula, the percentage of basophils is:", "opts": ["46-76%", "1-5%", "0-1%", "2-10%", "18-40%"], "ans": 2}, {"q": "In the leukocyte formula, the percentage of eosinophils is:", "opts": ["46-76%", "1-5%", "0-1%", "2-10%", "18-40%"], "ans": 1}, {"q": "In the leukocyte formula, the percentage of lymphocytes is:", "opts": ["46-76%", "1-5%", "0-1%", "2-10%", "18-40%"], "ans": 4}, {"q": "In the leukocyte formula, the percentage of monocytes is:", "opts": ["46-76%", "1-5%", "0-1%", "2-10%", "18-40%"], "ans": 3}, {"q": "White blood cells have physiological properties that ensure their protective functions:", "opts": ["phagocytosis", "amoeboid mobility", "migration", "ability to penetrate the capillary wall", "all of the above"], "ans": 4}, {"q": "The change in the acid-base index is perceived by receptors:", "opts": ["osmoreceptors", "baroreceptors", "volumoreceptors", "chemoreception", "the mechanoreceptors"], "ans": 3}, {"q": "With a decrease in the volume of circulating blood, self-regulation mechanisms are started:", "opts": ["change of breathing and heart rate parameters", "deposition of blood and heart rate change", "release of blood from the depot and vasoconstriction", "blood ejection from the depot and vasodilation", "the inclusion of buffer systems of blood"], "ans": 2}, {"q": "When the pH of the blood is shifted, the mechanisms of self-regulation are triggered, which include:", "opts": ["the inclusion of buffer systems of blood", "change in lung function", "changes in kidney function", "perspiration", "all of the above"], "ans": 4}, {"q": "Anti-rhesus agglutinins are formed after transfusion:", "opts": ["RH-positive blood to RH-negative recipient", "RH-positive blood to RH-positive recipient", "RH-negative blood to RH-negative recipient", "RH-negative blood to the universal recipient", "RH-positive blood to universal recipient"], "ans": 0}, {"q": "The body of an adult contains blood:", "opts": ["2-3 l (2-4 1%)", "45-6 l (6-8%)", "9-9,5 l (9-12%)", "10-14 l (13-15%)", "17-19 l (16-18%)"], "ans": 1}, {"q": "The hypovolemia is the decrease in:", "opts": ["daily volume of urine", "the osmotic pressure of blood", "the amount of red blood cells and hemoglobin in the blood", "circulating blood volume", "sweat volume per unit time"], "ans": 3}, {"q": "Respiratory function of blood is provided mainly:", "opts": ["heparin", "plasma", "prothrombin", "hemoglobin", "fibrinogen"], "ans": 3}, {"q": "Antibodies in plasma, phagocytic activity of leukocytes provide the function of blood:", "opts": ["trophic", "transport", "respiratory", "protective", "plastic"], "ans": 3}, {"q": "Plasma proteins of blood creates pressure:", "opts": ["osmotic", "hydrostatic", "hemodynamic", "oncotic", "filtration"], "ans": 3}, {"q": "Oncotic pressure of blood plasma is mainly created by:", "opts": ["albumins", "globulins", "fibrinogen", "sodium and chlorine ions", "glucose"], "ans": 0}, {"q": "Oncotic blood pressure plays role in:", "opts": ["transport of proteins between blood and tissues", "the movement of water between blood and tissues", "maintaining blood PH", "changes in hydrostatic pressure", "the oxygen transport in the blood"], "ans": 1}, {"q": "Antibodies providing humoral immune protection of the body from infections and foreign substances are represented by proteins of the fraction:", "opts": ["albumins'", "gamma globulins", "fibrinogen's", "plasmin's", "antihemophilic globulin"], "ans": 1}, {"q": "The osmotic pressure of blood plasma basically creates ions:", "opts": ["sodium and chlorine", "potassium and calcium", "bicarbonate and phosphates", "magnesium and iron", "hydrogen and anions HCO3-"], "ans": 0}, {"q": "When infusion intravenously will not change the osmotic pressure of blood plasma solution:", "opts": ["glucose 40%", "sodium chloride 02%", "calcium chloride 20%", "sodium chloride 09%", "magnesium chloride 3%"], "ans": 3}, {"q": "Calcium ions are involved in:", "opts": ["regulation of oncotic blood pressure", "coagulation", "regulation of gastric secretion", "the formation of vitamin D", "ensuring the growth and development of cartilage"], "ans": 1}, {"q": "Isotonic blood plasma sodium chloride solution:", "opts": ["0,3%", "0,9%", "1,2%", "three%", "nine%"], "ans": 1}, {"q": "The destruction of the erythrocyte membrane and the output of hemoglobin in the plasma under the influence of various factors is called:", "opts": ["plasmolysis", "fibrinolysis", "hemostasis", "hemolysis", "lysis"], "ans": 3}, {"q": "The most important in ensuring the constancy of the pH of the blood have 2 organs:", "opts": ["lungs and kidneys", "heart and liver", "stomach and intestines", "bones and muscles", "mucous membranes and skin"], "ans": 0}, {"q": "The main function of red blood cells:", "opts": ["transport of oxygen from the lungs to the tissues and carbon dioxide from the tissues to the lungs", "transport of hormones", "ensuring glucose metabolism", "involved in the synthesis of prothrombin", "transport of fat molecules"], "ans": 0}, {"q": "Muscle performs functions similar Нb:", "opts": ["karbohemoglobin", "oxyhemoglobin", "deoxyhemoglobin", "carboxyhemoglobin", "myoglobin"], "ans": 4}, {"q": "Lifetime of red blood cells:", "opts": ["from a few hours to 5 days", "90-120 days", "1-2 weeks", "from several months to 5 years", "not more than one year"], "ans": 1}, {"q": "Iron in the process of erythropoiesis is necessary for:", "opts": ["vitamin C absorption", "synthesis of heme", "synthesis of globin", "folic acid activation", "the absorption of vitamin B12"], "ans": 1}, {"q": "The patient in the study of blood data obtained:  Erythrocytes – 6,5 T/l, reticulocytes – 10% The identified changes are interpreted as:", "opts": ["erythrocytosis, leukopenia", "eritropenia, retikulopenia", "erythropenia, reticulocytosis", "polycythemia, leukocytosis", "erythrocytosis, reticulocytosis"], "ans": 4}, {"q": "The increase in ESR is usually due to:", "opts": ["reducing the number of red blood cells", "increased plasma levels of globulins and fibrinogen", "increase in blood plasma albumins", "reducing the number of leukocytes", "increased osmotic pressure of blood plasma"], "ans": 1}, {"q": "The value of the color index of the blood of an adult:", "opts": ["0.65-0.75", "0.85-1.0", "0.9-13", "15-20", "21-25"], "ans": 1}, {"q": "The mediator, carrying out nervous and hormonal effects on erythropoiesis, is:", "opts": ["internal factor of blood (biermerin)", "vitamin B12", "erythropoietin", "folic acid", "nicotinic acid"], "ans": 2}, {"q": "Hormones that stimulate erythropoiesis, are:", "opts": ["thyroxine, androgens, glucocorticoids, adrenaline", "female sex hormones, secretin, enterogastrone", "antidiuretic hormone, gastrin, vasopressin", "insulin, cholecystokinin, tiroliberin", "oxytocin, pancreozymin, histamine"], "ans": 0}, {"q": "The factor that stimulates erythropoiesis is:", "opts": ["erythropoietin", "vitamin K", "female sex hormone", "antidiuretic hormone", "kallikrein"], "ans": 0}, {"q": "The increased content of leukocytes in peripheral blood is:", "opts": ["leucopoiesis", "leukopenia", "leukemia", "thrombocytosis", "leukocytosis"], "ans": 4}, {"q": "The percentage of individual forms of leukocytes is called:", "opts": ["color indicator", "hematocrite number", "leukocytic formula", "nuclear index", "osmotic resistance"], "ans": 2}, {"q": "The main function of neutrophils is:", "opts": ["synthesis and secretion of heparin, histamine, serotonin", "phagocytosis of microorganisms", "phagocytosis of mast cell granules, destruction of histamine by histaminase", "participation in the regulation of blood aggregation", "participation in the regulation of vascular tone"], "ans": 1}]}, {"title": "Excitable Tissue", "icon": "⚡", "questions": [{"q": "The minimum force of stimulation,  that can cause muscle contractions, called:", "opts": ["subthreshold", "threshold", "superthreshold", "direct", "indirect"], "ans": 1}, {"q": "Direct stimulation of the muscles that can cause increasing amplitude of contractions with increasing strength of stimuli, are called:", "opts": ["subthreshold", "threshold", "superthreshold", "indirect", "indirect"], "ans": 2}, {"q": "The amplitude of single contractions of the muscle with increasing strength of stimulation increased because:", "opts": ["there was a summation of single contractions", "the subsequent stimulation fell into the phase of exaltation of the previous excitation", "intensify the contraction of each muscle fiber", "the contraction involved more and more muscle fibers", "there were all the above processes"], "ans": 3}, {"q": "In the experiment with the use of single stimuli could not be investigated:", "opts": ["excitability of nerve and muscle", "plasticity of the muscle", "muscle contractility", "nerve conduction", "the conductivity of the neuromuscular synapse"], "ans": 1}, {"q": "In the experiment using rectangular single stimuli of electric current could not be investigated:", "opts": ["excitability of nerve and muscle", "the accommodation of nerve and muscle", "muscle contractility", "nerve conduction", "the conductivity of the neuromuscular synapse"], "ans": 1}, {"q": "In an experiment using rectangular single stimuli of electric current could be investigated:", "opts": ["excitability of nerve and muscle", "nerve and muscle lability", "plasticity of the muscle", "the accommodation of nerve and muscle", "the automatism of nerve and muscle"], "ans": 0}, {"q": "The experiment used a stimulator that generated current stimuli and allowed to regulate the frequency and strength of stimulation to assess the accommodation of a nerve or muscle, additional adjustments were needed:", "opts": ["rhythm of stimulation", "the duration of a single stimulation", "the direction of the electric current between the stimulating electrodes", "the rate of increasing of  the power of stimulation", "the polarity of the electrodes is annoying"], "ans": 3}, {"q": "In the neuromuscular preparation, the lowest excitation threshold usually shows:", "opts": ["the neuromuscular junction", "myocardium", "skeletal muscle", "nerve", "smooth muscle"], "ans": 3}, {"q": "In neuromuscular preparation, the highest threshold of excitation was noted in:", "opts": ["the neuromuscular synapse", "myocardium", "skeletal muscle", "nerve", "smooth muscle"], "ans": 2}, {"q": "In the neuromuscular preparation, the highest excitability was observed in:", "opts": ["the neuromuscular synapse", "myocardium", "skeletal muscle", "nerve", "smooth muscle"], "ans": 3}, {"q": "In the neuromuscular preparation low excitability was in:", "opts": ["the neuromuscular synapse", "myocardium", "skeletal muscle", "nerve", "smooth muscle"], "ans": 2}, {"q": "To excite the nerve in the experiment usually use stimulation:", "opts": ["mechanical", "thermal", "electric", "chemical", "light"], "ans": 2}, {"q": "To excite the skeletal muscle in the experiment, is usually used stimulation:", "opts": ["mechanical", "thermal", "electric", "chemical", "light"], "ans": 2}, {"q": "To study the contractions of smooth muscle in the experiment is usually used stimulation:", "opts": ["mechanical", "thermal", "electric", "chemical", "light"], "ans": 3}, {"q": "Excitability of the nerve or muscle in the experiment is determined by:", "opts": ["value of accommodation", "the rate of excitation", "the threshold strength of the stimulus", "the value of the lability of the", "the force of contraction"], "ans": 2}, {"q": "Comparison of nerve and muscle excitability in the experiment was performed by:", "opts": ["value of accommodation", "the rate of excitation", "threshold force of stimulation", "measure of lability", "the force of contraction"], "ans": 2}, {"q": "The amplitude of contraction of the gastrocnemius muscle of the frog was increased by increasing the direct stimulation of the muscles, because summarized:", "opts": ["action potentials in each nerve fiber", "action potentials in the nerve", "postsynaptic potentials", "a single contraction of the gastrocnemius muscle", "single contraction of muscle fibers of the gastrocnemius muscle"], "ans": 4}, {"q": "Registration of charges of the membrane of the excitable cell is carried out using:", "opts": ["electroencephalographys", "electromyographies", "electrocardiographies", "intracellular microelectrode registration of biopotentials", "extracellular microelectrode registration of biopotentials"], "ans": 3}, {"q": "Registration of charges of the cell membrane of the excitable cell could not be carried out using:", "opts": ["electroencephalographys", "electromyographies", "electrocardiographies", "extracellular microelectrode registration of biopotentials", "all these methods of research"], "ans": 4}, {"q": "A curve of changes of the charge of the cell membrane was registered  at the threshold stimulation of the nerve fiber. Obtained curve called:", "opts": ["trace potential", "action potential", "postsynaptic potential", "due to the potential", "the resting potential"], "ans": 1}, {"q": "A curve of change of charges of the cell membrane was registered at a single threshold stimulation of an isolated nerve fiber. The horizontal line in front of the registered curve reflects the value:", "opts": ["after potential", "action potential", "postsynaptic potential", "evoked potential", "rest potential"], "ans": 4}, {"q": "What ions pass through the membrane of muscle cells in large numbers during  depolarization?", "opts": ["sodium ions into the cell", "potassium ions from cells", "chloride ions into the cell", "all of the above ions in the cell", "all of the above ions from the cell"], "ans": 0}, {"q": "In a state of rest through the membrane of muscle cells mainly penetrate ions:", "opts": ["sodium out of the cell", "sodium into the cell", "potassium from cells", "potassium into the cell", "chlorine from cells"], "ans": 2}, {"q": "In the phase of repolarization of the action potential through the membrane of the excitable cell penetrate:", "opts": ["sodium ions into the cell", "potassium ions from cells", "chloride ions into the cell", "all of the above ions in the cell", "all of the above ions from the cell"], "ans": 1}, {"q": "Hyperpolarization of membrane due to the increase in ion current:", "opts": ["sodium out of cells and potassium into the cell", "potassium from the cell and chlorine into the cell", "potassium in the cell and chlorine from the cell", "all of these ions into the cell", "all of these ions from the cell"], "ans": 1}, {"q": "What mechanism actively supports ionic asymmetry on the membrane?", "opts": ["potassium cations exit from the cell to the outer surface of the membrane", "the entrance of cations of sodium from the extracellular fluid into the cell", "the work of membrane proteins-carriers", "sodium-potassium pump", "output of carbonate and phosphate anions on the outer surface of the membrane"], "ans": 3}, {"q": "What is the role of sodium-potassium pump in the creation of ionic asymmetry on the membrane?", "opts": ["pumps potassium from the cell into the intercellular fluid, pumps sodium into the cell from the intercellular fluid", "pumps potassium into the cell from the intercellular fluid, pumps sodium from the cell into the intercellular fluid", "pumps potassium and sodium into the cell from the intercellular fluid, pumps anions from the cell into the intercellular fluid", "pumps anions into the cell from the intercellular fluid, pumps potassium and sodium from the cell into the intercellular fluid", "pumps sodium and potassium into the cell from interstitial fluid", "pumps potassium and sodium from the cell into the intercellular fluid"], "ans": 1}, {"q": "What is resting membrane potential (RMP)?", "opts": ["RMP is the value of the charge of the outer surface of the membrane of the excitable cell at rest", "RMP is the value of the charge of the inner surface of the membrane of the excitable cell at rest", "RMP is the difference of charges between the inner and outer surfaces of the membrane of the excitable cell at rest", "RMP is the difference of charges between the outer and inner surfaces of the membrane of the excitable cell at rest", "RMP is the absence of charge of the excitable cell membrane"], "ans": 3}, {"q": "What is the value of the resting membrane potential of the muscle cell?", "opts": ["0 mV", "120 mV", "80 mV", "30 mV", "65 mV"], "ans": 2}, {"q": "The minimum force of the stimulus that can cause excitation is called:", "opts": ["subthreshold", "super threshold", "threshold", "submaximal", "maximum"], "ans": 2}, {"q": "How will change the excitability of the membrane at subthreshold depolarization?", "opts": ["rises", "decreases", "not change", "will be zero", "first will fall, then will rise"], "ans": 0}, {"q": "What is the answer of the excitable membrane to the action of the subthreshold current?", "opts": ["action potential", "local response", "positive potential", "negative afterpotential", "does not respond to current"], "ans": 1}, {"q": "What is the role of potassium ions in the creation of resting membrane potential (RMP)?", "opts": ["potassium cations are evenly distributed on both sides of the cell membrane and thus form  RMP", "potassium cations enter from the intercellular space through the leakage channels into the cell and thereby form RMP", "potassium cations go along the concentration gradient from the cell through potential-dependent channels on the membrane surface and thus form a RMP", "potassium cations enter the concentration gradient through potential-dependent channels inside the cell and thus form  RMP", "potassium cations go along the concentration gradient from the cell through the leakage channels to the surface of the membrane and thereby form  RMP"], "ans": 4}, {"q": "What is the role of sodium in the creation of resting membrane potential (RMP)?", "opts": ["sodium cations go along the concentration gradient from the cell through the leakage channels to the surface of the membrane and thus form  RMP", "sodium cations enter the concentration gradient from the intercellular space through the leakage channels into the cell and thereby form  RMP", "sodium cations go along the  concentration gradient from the cell through potential-dependent channels to the surface of the membrane and thus form RMP", "cations include potassium against a concentration gradient out of the cell through voltage-dependent channels into the cell and thereby form RMP", "sodium cations go along the concentration gradient from the intercellular space through the leakage channels into the cell and lower the RMP by 10-15 mV", "sodium cations go along the concentration gradient through the leakage channels to the membrane surface and increase the RMP by 10-15 mV"], "ans": 3}, {"q": "What is the membrane action potential (AP)?", "opts": ["AP is a slow oscillation of the RMP, due to the movement of ions in both directions, followed by the spread of the process along the membrane with a decrement", "AP is a rapid oscillation of the RMP, due to the movement of ions in both directions, followed by the spread of the process across the membrane without decrement", "AP is a rapid oscillation of the RMP, due to the movement of ions inside the cell, followed by the spread of the process across the membrane without decrement", "AP is a rapid oscillation of the RMP, due to the release of ions from the cell to the outside, followed by the spread of the process across the membrane without decrement", "AP is a slow oscillation of the RMP, due to the movement of ions inside the cell, followed by the spread of the process across the membrane without decrement"], "ans": 1}, {"q": "What is the amplitude of the action potential of skeletal muscle fiber?", "opts": ["10-20 mV", "110-120 mV", "70-80 mV", "30-40 mV", "55-65 mV"], "ans": 1}, {"q": "What is the duration of action potential of skeletal muscle fibers?", "opts": ["100-110 MS", "90-100 MS", "30-40 MS", "5-10 MS", "05-2 MS"], "ans": 3}, {"q": "How does excitability of the membrane change the during hyperpolarization?", "opts": ["rises", "decreases", "not change", "will be zero", "first will fall, then will rise"], "ans": 1}, {"q": "Decreased excitability during the slow increase of the power stimulation is called -", "opts": ["useful time", "the rheobase", "lability", "excitability", "accommodation"], "ans": 4}, {"q": "Physiological process, characterized by spreading of  depolarization of cell membranes without decrement is called -", "opts": ["accommodation", "reduction", "excitation", "local potential", "stimulation"], "ans": 2}, {"q": "The threshold strength of the stimulus is used to assess:", "opts": ["excitability", "labilities", "conductivities", "contractilities", "refractorinesses"], "ans": 0}, {"q": "Excitation in myelinated insulated nerve fibers distributed:", "opts": ["continuously along the entire membrane from excited to non-excited phases", "jump in both directions, jumping over areas covered with myelin sheath", "leaps and bounds with fiber by fiber", "continuously along the myelin sheath along the fiber", "continuously through the axoplasm"], "ans": 1}, {"q": "What is the speed of propagation of excitation of myelinated nerve fibers compared with unmyelined?", "opts": ["large", "minor", "same", "depending on the localization", "depending on the function"], "ans": 0}, {"q": "How and why does the speed of propagation of excitation through nerve fibers depends on their diameter?", "opts": ["the smaller the diameter of the fiber, the lower the resistance of the axoplasm, the faster the speed", "the larger the diameter of the fiber, the lower the resistance of the axoplasm, the faster the speed", "the larger the diameter of the fiber, the higher the resistance of the axoplasm, the lower the speed", "the smaller the diameter of the fiber, the higher the resistance of the axoplasm, the faster the speed", "the speed of excitation does not depend on the fiber diameter"], "ans": 1}, {"q": "How does the speed of propagation of excitation through the nerve fibers depends on  the amplitude of the action potential?", "opts": ["the greater the amplitude of the action potential, the lower the propagation velocity of the excitation", "the smaller the amplitude of the action potential, the greater the velocity of propagation of excitation", "the greater the amplitude of the action potential, the greater the velocity of propagation of excitation", "there is no relationship between the amplitude of the action potential and the speed of the excitation", "by law “All or nothing”"], "ans": 2}, {"q": "What is the property of the nerve fiber does not apply to the laws of propagation of excitation", "opts": ["the bilateral conduction of excitation", "the high speed of the excitation", "anatomical and physiological integrity", "fast fatigue of nerve fiber", "isolated conduction of excitation along nerve fibers in the composition of the whole nerve"], "ans": 3}, {"q": "What is the lability of the neuromuscular synapse?", "opts": ["1000 AP/s", "300 AP /s", "20 AP /s", "75 AP /s", "3 AP /s"], "ans": 3}, {"q": "What  proteins interact with calcium ions activating contraction of skeletal muscle?", "opts": ["myosin", "troponin", "tropomyosin", "actin", "actomyosin"], "ans": 1}, {"q": "What ions are released from the sarcoplasmic reticulum of muscle fiber during contraction?", "opts": ["potassium", "chlorine", "sodium", "calcium", "magnesium"], "ans": 3}, {"q": "The structural and functional unit of muscle fiber is -", "opts": ["actin", "myosin", "sarcomere", "tropomyosin", "troponin"], "ans": 2}, {"q": "With the reduction of sarcomere occurs:", "opts": ["reducing the length of myosin filaments", "reducing the length of actin filaments", "sliding filaments of actin along the myosin", "reducing of Z-membrane", "sliding of sarcoplasmic reticulum"], "ans": 2}, {"q": "Excitation is carried out through the neuromuscular synapse:", "opts": ["from presynaptic membrane to postsynaptic membrane", "from postsynaptic membrane to presynaptic", "in both directions", "from the presynaptic membrane to the non-synaptic", "from non-synaptic membrane to postsynaptic"], "ans": 0}, {"q": "During hyperpolarization (a positive potential) through the membrane penetrate:", "opts": ["sodium ions from the cell and potassium ions into the cell", "potassium ions from the cell and chlorine ions into the cell", "potassium ions in the cell and chlorine ions from the cell", "all of these ions into the cell", "all of these ions from the cell"], "ans": 1}, {"q": "To determine the excitability of nerve fibers must be measured:", "opts": ["the value of the threshold current causing the excitation of the fiber", "the value of the resting potential", "the amplitude of the action potential of nerve fibers", "the speed of the excitation of the nerve fiber", "all of these options"], "ans": 0}, {"q": "Changes in the excitability of the nerve fibers at the time of registration of the local potential:", "opts": ["slightly increased", "slightly reduced", "does not change", "increases several times", "decreases to zero"], "ans": 0}, {"q": "The excitability of nerve fibers is reduced to zero during the phases of depolarization and repolarization of the action potential:", "opts": ["yes", "no", "that's possible", "dubiously", "it may be"], "ans": 1}, {"q": "Excitability of the nerve fiber during the recharge phase (jump) of the action potential:", "opts": ["slightly increased", "slightly reduced", "does not change", "increases and decreases several times", "decreases to zero"], "ans": 4}, {"q": "Excitability of the nerve fiber is zero during the recharge phase of the action potential:", "opts": ["no", "yes", "that's possible", "dubiously", "it may be"], "ans": 1}, {"q": "The first single contraction in the series of gradually increasing amplitude on the myogram  was caused by stimulation:", "opts": ["subthreshold", "threshold", "about threshold", "tetanic", "pessimal"], "ans": 1}, {"q": "The gradual increase in the amplitude of muscle contraction in the experiment with stimulation of the gastrocnemius muscle of a frog by single current stimuli of increasing amplitude was associated with:", "opts": ["release of a large amount of mediator in neuromuscular synapses", "increasing the concentration of calcium in each muscle fiber", "increasing the number of bridges between actin and myosin", "increasing the number of muscle fibers contracting", "progressive reduction of the length of sarcomeres in muscle fibers"], "ans": 3}, {"q": "In case of strong stimulation of the gastrocnemius muscle of the frog, the amplitude of contraction did not increase with further increase of the power of stimulation because:", "opts": ["the amount of neurotransmitter in the neuromuscular synapses is increased", "the concentration of calcium in each muscle fiber did not change", "the number of contacts between actin and myosin in each fiber did not change", "all muscle fibers were contracted", "a muscle subject to law \"all or nothing»"], "ans": 3}, {"q": "Does  the single muscle fiber and the whole skeletal muscle are obeyed to  the law \"all or nothing\"?", "opts": ["both entities are not subject to", "both entities are subject to", "single fiber obeys, the muscle does not obey", "single fiber is not subject to, the muscle is subject to", "the law characterizes the excitability of nervous tissue"], "ans": 2}, {"q": "How fast does the excitation propagate in nerve fibers of type A?", "opts": ["300 m/s", "5-12 m/s", "0.5-2.5 m/s", "12-120 m/s", "1000 m/s"], "ans": 3}, {"q": "How fast does the excitation propagate in nerve fibers of type B?", "opts": ["1000 m/s", "5-12 m/s", "0.5-2.5 m/s", "300 m/s", "12-120 m/s"], "ans": 1}, {"q": "How fast does the excitation propagate in nerve fibers of type C?", "opts": ["300 m/s", "5-12 m/s", "0.5-2.5 m/s", "12-120 m/s", "1000 m/s"], "ans": 2}, {"q": "Type A nerve fibers include -", "opts": ["receptor endings", "preganglionic myelin fibers of the autonomic nervous system", "sensory and motor myelinated fibers of the peripheral nervous system", "muscle fiber", "unmyelinated postganglionic fibers of the autonomic nervous system"], "ans": 2}, {"q": "To type B nerve fibers include -", "opts": ["preganglionic myelin fibers of the autonomic nervous system", "muscle fiber", "receptor endings", "unmyelinated postganglionic fibers of the autonomic nervous system", "sensory and motor myelinated fibers of the peripheral nervous system"], "ans": 0}, {"q": "Nerve fibers of type C include -", "opts": ["preganglionic myelin fibers of the autonomic nervous system", "muscle fiber", "receptor endings", "unmyelinated postganglionic fibers of the autonomic nervous system", "sensory and motor myelinated fibers of the peripheral nervous system"], "ans": 3}, {"q": "The contraction of skeletal muscles mostly cause of ions:", "opts": ["calcium received by the sarcoplasm from the extracellular space", "calcium received in sarcoplasm from sarcoplasmic reticulum", "sodium entering the sarcoplasm from the intercellular space", "sodium received in sarcoplasm from sarcoplasmic reticulum", "calcium received in the sarcoplasm of mitochondria", "sodium received in the sarcoplasm of mitochondria"], "ans": 1}, {"q": "The property of smooth muscles, absent in skeletal, called -", "opts": ["excitability", "conductivity", "contractility", "plasticity", "lability"], "ans": 3}, {"q": "Ions play the main role in the formation of depolarization phase of AP of smooth muscle cells -", "opts": ["sodium", "potessium", "magnesium", "chlorine", "calcium"], "ans": 4}, {"q": "Muscle contraction caused by a series of super-threshold pulses with a follow-up interval exceeding the duration of a single contraction, called -", "opts": ["complete tetanus", "incomplete tetanus", "optimum", "pessimum", "single contraction"], "ans": 4}, {"q": "Muscle contraction caused by a series of super-threshold impulses entering the relaxation phase of the previous response is called -", "opts": ["complete tetanus", "incomplete tetanus", "optimum", "pessimum", "single contraction"], "ans": 1}, {"q": "Muscle contraction caused by a series of super-threshold impulses entering the contraction phase of the previous response is called -", "opts": ["complete tetanus", "incomplete tetanus", "optimum", "pessimum", "single contraction"], "ans": 0}, {"q": "The greatest work and power of muscle contraction will be observed when:", "opts": ["no muscle load", "small load on muscle", "super maximum load on the muscle", "average load on the muscle", "heavy load on muscle"], "ans": 3}, {"q": "The smallest force of muscle contraction will be at:", "opts": ["no stretching  on muscle before stimulation", "a small load on the muscle before stimulation", "the average load of the muscle before stimulation", "large load on the muscle before the stimulation", "extra high load on the muscle before the stimulation"], "ans": 0}, {"q": "Contraction shortening during muscle is observed in:", "opts": ["actin", "myosin", "troponin", "tropomyosin", "sarcomer"], "ans": 4}, {"q": "During muscle contraction, there is a slide of the filaments:", "opts": ["actin", "myosin", "troponin", "tropomyosin", "sarcomere"], "ans": 0}, {"q": "During muscle contraction there is no slide of filaments:", "opts": ["actin", "myosin", "troponin", "tropomyosin", "sarcomere"], "ans": 1}, {"q": "Spiral wraps around the actin filaments of the muscle fiber and initiates muscle contraction:", "opts": ["actin", "myosin", "troponin", "tropomyosin", "sarcomere"], "ans": 3}, {"q": "Troponin protein is in contact with:", "opts": ["actin", "myosin", "myosin head", "tropomyosin", "sarcomere"], "ans": 3}, {"q": "Calcium ions necessary for muscle contraction come from:", "opts": ["actin", "of myosin", "sarcoplasmic reticulum and T-channels", "threads of tropomyosin", "space of the sarcomere"], "ans": 2}, {"q": "During muscle contraction, calcium ions bind to:", "opts": ["actin", "myosin", "troponin", "tropomyosin", "sarcomere"], "ans": 2}, {"q": "What does not apply to the neuromuscular synapse?", "opts": ["presynaptic membrane", "sarcoplasmic reticulum", "synaptic cleft", "postsynaptic membrane (end plate)", "cholinergic receptors"], "ans": 1}, {"q": "What happens on the postsynaptic membrane of the neuromuscular synapse under the influence of acetylcholine?", "opts": ["irradiation of excitation", "generation of excitatory postsynaptic potential", "the inhibition potential of the endplate", "receptor blockade", "action potential"], "ans": 1}, {"q": "What mediator is released in the neuromuscular synapse?", "opts": ["noradrenaline", "serotonin", "acetylcholine", "GABA", "glycine"], "ans": 2}, {"q": "What is the influence of curare on synaptic transmission?", "opts": ["excessively activates the cholinergic receptors of postsynaptic membrane", "causes rapid fatigue of the synapse", "destroys cholinesterase", "blocks postsynaptic membrane receptors and synaptic transmission", "increases the lability of synapse"], "ans": 3}, {"q": "In what structure of the nerve-muscle preparation fatigue is developed?", "opts": ["in the nerve", "in muscles", "in the synapses", "in all structures simultaneously", "first in the nerve, then in the synapse"], "ans": 2}, {"q": "Why there is a smooth tetanus with rhythmic muscle stimulation with high frequency?", "opts": ["there is an incomplete summation of single muscle contractions", "there is a complete summation of single muscle contractions", "there is a coincidence of phases of excitation and excitability", "there is a relief of synaptic transmission", "there is a deterioration of synaptic transmission"], "ans": 1}, {"q": "Motor neuron and muscle fibers innervated by it is called -", "opts": ["sensory-motor link", "neuromuscular link", "motor unit", "sensory-motor field", "the micro-generator motor programs"], "ans": 2}, {"q": "How to prove that pessimum is not muscle fatigue?", "opts": ["to reduce the frequency of stimulation to the optimum", "increase the frequency of stimulation above optimum", "continue to irritate at intervals greater than the duration of a single contraction", "irritating by single pulses", "increase the current by 2 times"], "ans": 0}, {"q": "What is the name of the protein that closes the centers of actin at rest muscle fiber?", "opts": ["myosin", "troponin", "tropomyosin", "actin", "troponin"], "ans": 2}, {"q": "Muscle contraction is due to energy:", "opts": ["mediator in the neuromuscular synapse", "action potentials in muscle excitation", "troponin in its interaction with calcium ions", "connections between actin and myosin", "ATP under ATPase"], "ans": 4}, {"q": "With single contractions, each subsequent stimulation gets into the:", "opts": ["the latent period of a single muscle contraction", "period of shortening of a single muscle contraction", "the period of relaxation of single muscle contraction", "the period of supernormal excitability in the event of action potential", "the period of normal excitability of muscle"], "ans": 4}, {"q": "With toothed (incomplete) tetanus, each subsequent stimulation gets into the:", "opts": ["latent period", "the period of shortening", "the period of relaxation", "period of supernormal excitability", "the period of subnormal excitability"], "ans": 2}, {"q": "With a smooth (complete) tetanus, each subsequent stimulation gets into the:", "opts": ["latent period", "the period of shortening", "the period of relaxation", "period of supernormal excitability", "the period of subnormal excitability"], "ans": 1}, {"q": "The best  contraction of the isolated  muscle (optimum) occurs when the  nerve is irritated by:", "opts": ["cessation of rhythmic stimulation", "reduce stimulation frequency", "excessively high frequency of stimulation", "at a frequency that causes the best mode of operation of the neuromuscular synapse", "getting stimulations in the absolute refractory period of muscle excitation"], "ans": 3}, {"q": "Relaxation of the isolated gastrocnemius muscle of a frog when pessimum occurs when:", "opts": ["the cessation of rhythmic stimulation of the muscles", "reducing the frequency of muscle stimulation", "excessively high frequency of muscle stimulation", "contact with stimulation in the period of exaltation of the previous excitations muscles", "violation of the transmission of excitation through the neuromuscular synapse during stimulation of the sciatic nerve by high-frequency current impulses"], "ans": 4}, {"q": "Single contraction is:", "opts": ["muscle contraction on single threshold stimulation", "continuous muscle contraction during rhythmic stimulation of the nerve", "continuous muscle contraction during rhythmic stimulation, interrupted partial relaxation", "the maximum amplitude of the muscle contraction, not interrupted by its partial relaxation", "relaxation of muscles with her rhythmic stimulation"], "ans": 0}, {"q": "Incomplete (toothed) tetanus is:", "opts": ["muscle contraction in single threshold", "summarized muscle contraction during rhythmic stimulation, regularly interrupted partial relaxation", "summarized  muscle contraction in rhythmic stimulation, not interrupted by her partial relaxation", "the maximum amplitude of the summarized muscle contraction, not interrupted by its partial relaxation", "relaxation of muscles with her rhythmic stimulation"], "ans": 1}, {"q": "Complete (smooth) tetanus is:", "opts": ["muscle contraction in single threshold or adrenal stimulation", "summarized muscle contraction during rhythmic stimulation, regularly interrupted partial relaxation", "summarized muscle contraction during rhythmic stimulation, they do not interrupt the partial relaxation", "the maximum amplitude of the summarized muscle contraction, not interrupted by its partial relaxation", "relaxation of muscles with her rhythmic stimulation"], "ans": 2}, {"q": "The decrease in the force of contraction of the muscle when it is indirect stimulation of primary related to:", "opts": ["nerve fatigue", "fatigue of the neuromuscular synapse", "muscle fatigue", "accommodation of nerve", "adaptation of neuromuscular preparation"], "ans": 1}, {"q": "Fatigue of neuromuscular synapses relatively quickly leads to:", "opts": ["reducing the force of muscle contraction in the indirect stimulation", "reduction of muscle contraction force in case of direct stimulation", "reducing the force of muscle contraction in the indirect and direct stimulation", "an increase in the force of muscle contraction in the indirect stimulation", "to increase the strength of muscle contraction by direct stimulation"], "ans": 0}, {"q": "The decrease in the force of contraction of the muscle at its direct stimulation due to:", "opts": ["nerve fatigue", "fatigue of the neuromuscular synapse", "muscle fatigue", "the fatigue of neuromuscular preparation", "adaptation of neuromuscular preparation"], "ans": 2}, {"q": "Muscle fatigue leads to:", "opts": ["reducing the force of muscle contraction in the indirect stimulation", "reduction of muscle contraction force in case of direct stimulation", "reducing the force of muscle contraction in the indirect and direct stimulation", "increase the strength of muscle contraction in indirect stimulation", "to increase the strength of muscle contraction by direct stimulation"], "ans": 2}, {"q": "\"Fatigue\" of the nerve in violation of its functional integrity leads to:", "opts": ["reducing the force of muscle contraction in the indirect stimulation", "reduction of muscle contraction force in case of direct stimulation", "reducing the force of muscle contraction in the indirect and direct stimulation", "an increase in the force of muscle contraction in the indirect stimulation", "to increase the strength of muscle contraction by direct stimulation"], "ans": 0}, {"q": "Fatigue of synapses during prolonged rhythmic stimulation of the nerve due to:", "opts": ["the reduction of neurotransmitter in the presynaptic region", "reduced sensitivity of postsynaptic receptors", "reducing the activity of enzymes that break down the mediator", "reducing the ability of vesicles with a mediator to move", "decrease in permeability of the postsynaptic membrane to ions"], "ans": 0}, {"q": "Fatigue of skeletal muscles with their long-term rhythmic direct stimulation is caused by:", "opts": ["reduction of acetylcholine in the neuromuscular synapse", "the loss of the ability of the actin filaments slide along the myosin filaments", "reduced permeability of sarcoplasmic reticulum and T-systems for ions calcium's", "reduction of ATP reserves in muscle", "connection of calcium ions with troponin molecules"], "ans": 3}, {"q": "Termination of acetylcholine (ACH) on the cholinoreceptor in the neuromuscular synapse is due to:", "opts": ["direct capture  in the presynaptic terminals", "splitting of ACH by monoamine oxidase", "splitting by ACH cholinesterase", "the diffusion of ACH into the blood", "inactivation of ACH receptors"], "ans": 2}, {"q": "The mediator is synthesized and accumulated:", "opts": ["in the body of the neuron", "in the presynaptic terminals of nerve fibers", "in the body of the neuron and the presynaptic terminals of nerve fibers", "in the presynaptic membrane", "in the synaptic cleft"], "ans": 2}, {"q": "Isolated excitation conduction does not occur in:", "opts": ["myelin nerves", "unmyelin nerves", "skeletal muscle", "neuromuscular synapses", "heart"], "ans": 4}, {"q": "Cannot be summated:", "opts": ["action potentials of a single nerve fiber", "action potentials of the whole nerve", "postsynaptic potentials", "evoked potentials of the cerebral cortex", "electromyographic potentials of skeletal muscle"], "ans": 0}, {"q": "The measure of lability depends on:", "opts": ["the duration of the resting potential", "the duration of the  local potential", "the duration of absolute refractoriness", "duration of relative refractoriness", "speed of accommodation"], "ans": 2}, {"q": "Accommodation of excitable tissues is:", "opts": ["ability to reproduce low and high frequency of stimulation", "change in the value of the stimulation threshold", "getting used to the constant force of impact on the fabric", "getting used to the slowly increasing power of stimulation", "generalization of excitation in the Central nervous system"], "ans": 3}, {"q": "The function of synapses is:", "opts": ["excitation of postsynaptic cells", "inhibition of postsynaptic cells", "trophic effect on postsynaptic cells", "association of individual excitable cells into functional syncytium", "all of these functions"], "ans": 4}, {"q": "The mediator passes from the pre - to postsynaptic membrane:", "opts": ["passive due to diffusion", "passive as a result of light diffusion", "actively with the help of enzymes", "active with ATP energy", "with the help of osmosis"], "ans": 0}, {"q": "The mediator acts on:", "opts": ["vesicles", "presynaptic membrane", "synaptic cleft", "the postsynaptic membrane", "receptors of the postsynaptic membrane"], "ans": 4}, {"q": "When conducting a neurotransmitter through the synaptic cleft to the postsynaptic membrane occurs:", "opts": ["local response", "action potential", "receptor potential", "postsynaptic potential", "nerve impulse"], "ans": 3}, {"q": "At the exciting potential on the postsynaptic membrane, ion channels are opened, providing the predominant current of ions:", "opts": ["Na+", "K+", "Ca2+", "Cl–", "CHO3–"], "ans": 0}, {"q": "TPSP under the influence of glycine occurs as a result of the selective opening of channels for ions on the postsynaptic membrane:", "opts": ["Na+", "K+", "Ca2+", "Cl–", "CHO3–"], "ans": 3}, {"q": "TPSP under the influence of GABA occurs as a result of the selective opening of channels for ions on the postsynaptic membrane:", "opts": ["Na+ or Mg+", "K+ or Na2+", "Ca2+ or Zn 2+", "K+ or Cl–", "Mg2+ or K+"], "ans": 3}, {"q": "On the postsynaptic membrane action potential:", "opts": ["arises", "does not occur", "perhaps arises", "it is doubtful that there is", "sometimes it may occur"], "ans": 1}, {"q": "Cholinesterase break down:", "opts": ["acetylcholine", "noradrenaline", "serotonin", "gamma-aminobutyric acid", "glycine"], "ans": 0}, {"q": "MAO and COMT break down:", "opts": ["acetylcholine", "noradrenaline", "serotonin", "gamma-aminobutyric acid", "glycine"], "ans": 1}, {"q": "Stimulation, acting on muscle directly, are called:", "opts": ["subtreshold", "threshold", "over threshold", "direct", "indirect"], "ans": 3}, {"q": "Stimulation of the nerve, causing a muscle contraction is called:", "opts": ["subthreshold", "threshold", "about threshold", "direct", "indirect"], "ans": 4}, {"q": "The greatest lability have:", "opts": ["myelin nerves", "skeletal muscles", "neuromuscular synapses", "cardiomyocytes", "muscles of internal organs"], "ans": 0}, {"q": "The least lability in the composition of neuromuscular preparation  have:", "opts": ["myelin nerves", "skeletal muscles", "neuromuscular synapses", "cardiomyocytes", "muscles of internal organs"], "ans": 2}, {"q": "The measure of lability is:", "opts": ["maximum frequency of stimulation reproduced by excitable tissue", "the stimulation threshold", "the rheobase", "useful time", "the synaptic delay of the excitation"], "ans": 0}, {"q": "The change in the potential of the postsynaptic membrane is mainly due to:", "opts": ["increasing its permeability to sodium ions", "increasing its permeability to potassium ions", "reduce its permeability to chlorine ions", "increasing its permeability to sodium and chlorine ions", "reducing its permeability to sodium and potassium ions"], "ans": 0}, {"q": "Hyperpolarization of postsynaptic membrane of neurons in inhibitory synapses under the influence of GABA causes:", "opts": ["increased permeability for sodium ions", "reduction of the permeability to sodium ions", "the increase in the permeability to potassium ions or chlorine", "increased permeability for sodium or potassium ions", "reduced permeability for sodium or potassium ions"], "ans": 2}, {"q": "The end of postsynaptic membrane depolarization in excitatory synapses is caused by:", "opts": ["increasing its permeability to sodium ions", "by reducing its permeability to sodium ions", "increasing its permeability to potassium and chlorine ions", "increasing its permeability to sodium and potassium ions", "split of the mediator and termination of its action on postsynaptic receptors"], "ans": 4}, {"q": "Split of acetylcholine by cholinesterase on the postsynaptic membrane leads to:", "opts": ["depolarization of the postsynaptic membrane", "hyperpolarization of the postsynaptic membrane", "emergence of the action potential on the non-synaptic membrane", "the occurrence of the action potential on the postsynaptic membrane", "repolarization of postsynaptic membrane to initial value"], "ans": 4}, {"q": "The split of acetylcholine by cholinesterase on the postsynaptic membrane causes:", "opts": ["exciting postsynaptic potential", "brake postsynaptic potential", "action potential", "the end of the development of exciting postsynaptic potential", "the disappearance of the membrane potential"], "ans": 3}, {"q": "Postsynaptic inhibition of the neuron is associated with:", "opts": ["increase its permeability to sodium ions", "reducing its permeability to sodium ions", "increase its permeability to potassium or chlorine ions", "increase its permeability to sodium and chlorine ions", "reducing its permeability to sodium and potassium ions"], "ans": 2}, {"q": "The greatest excitability has:", "opts": ["secretory tissue", "heart muscle", "skeletal muscle", "nerve", "smooth muscle"], "ans": 3}, {"q": "The greatest excitability has:", "opts": ["myelin nerve", "heart muscle", "striated muscle", "unmyelin nerve", "smooth muscle"], "ans": 0}, {"q": "A measure of the lability of the myelin nerve fibers:", "opts": ["1-2 AP/s", "3-5 AP/s", "50-100 AP/s", "200-300 AP/s", "500-1000 AP/s"], "ans": 4}, {"q": "Measure the lability of skeletal muscle is equal to:", "opts": ["0.25-0.5 Hz", "3-5 Hz", "50-80 Hz", "180-200 Hz", "1000-2000 Hz"], "ans": 3}, {"q": "Measure of the lability of the neuromuscular synapse is:", "opts": ["0.25-0.5 Hz", "3-5 Hz", "70-100 Hz", "180-200 Hz", "1000-1500 Hz"], "ans": 2}, {"q": "The measure of the lability of the heart muscle is:", "opts": ["0.25 Hz", "3 Hz", "100 Hz", "200 Hz", "1000 Hz"], "ans": 1}, {"q": "Resting Membrane potential  is:", "opts": ["potential difference between the outer and inner surfaces of the cell membrane at rest", "slow change of charges on the membrane in response to the action of subthreshold stimuli", "rapid fluctuation of membrane potential with amplitude of 90-120 mV", "the potential difference between the energized portions of the membrane", "a set of potentials of damaged and undamaged parts of the membrane"], "ans": 0}, {"q": "At rest, the inner surface of the membrane of the excitable cell with respect to the outer:", "opts": ["positively charged", "negatively charged", "has zero charge", "has a positive charge when the membrane is damaged", "it has a growing negative charge in the process of alteration"], "ans": 1}, {"q": "Reducing the resting membrane potential is called:", "opts": ["hyperpolarization", "repolarization", "exitation", "depolarization", "static polarization"], "ans": 3}, {"q": "Increasing the resting membrane potential is called:", "opts": ["depolarization", "repolarization", "hyperpolarization", "exitation", "reversion"], "ans": 2}, {"q": "The concentration of ions inside the cell is higher in comparison with the intercellular fluid:", "opts": ["chlorine", "sodium", "calcium", "potassium", "magnesium"], "ans": 3}, {"q": "The depolarization phase of the action potential of muscle fibers is an increase in the transmembrane current of ions:", "opts": ["sodium", "calcium", "chlorine", "potassium", "magnesium"], "ans": 0}, {"q": "The phase of repolarization of the muscle fiber action potential is associated with an increase in transmembrane ion current:", "opts": ["sodium", "calcium", "chlorine", "potassium", "magnesium"], "ans": 3}, {"q": "An increase in potassium current during the action potential causes:", "opts": ["the repolarization of the membrane", "the depolarization of the membrane", "reversion of the membrane potential", "trace the depolarization", "local depolarization"], "ans": 0}, {"q": "The ability of muscle cells to respond to stimuli by recharging the cell membrane is called:", "opts": ["contractility", "excitability", "lability", "conductivity", "saccadic"], "ans": 1}, {"q": "The minimum strength of the stimulus required for the response of the excitable cells, called:", "opts": ["threshold", "super threshold", "submaximal", "subtreshold", "maximum"], "ans": 0}, {"q": "The parameters of a single muscle contraction depend on:", "opts": ["the duration of the rhythmic stimulation", "stimulation frequency", "power of the single stimulation", "the speed of propagation of excitation in the muscle", "the rate of increase in the power of rhythmic stimulation"], "ans": 2}, {"q": "The appearance of tetanic summarized muscle contraction depends on:", "opts": ["duration of a single stimulus", "stimulation frequency", "power of the single stimulation", "the speed of propagation of excitation in the muscle", "the steepness of the increase in stimulation"], "ans": 1}, {"q": "The appearance of a smooth tetanic contraction of the muscles depends on:", "opts": ["duration of a single stimulus", "stimulation frequency", "power of the single stimulation", "the speed of propagation of excitation in the muscle", "the steepness of the increase in stimulation"], "ans": 1}, {"q": "The occurrence of optimum contraction of the muscles depends on:", "opts": ["duration of a single stimulus", "stimulation frequency", "power of the single stimulation", "the speed of propagation of excitation in the muscle", "the steepness of the increase in stimulation"], "ans": 1}, {"q": "The appearance of muscle contraction pessimum depends on:", "opts": ["duration of a single stimulus", "stimulation frequency", "power of the single stimulation", "the speed of propagation of excitation in the muscle", "the steepness of the increase in stimulation"], "ans": 1}, {"q": "An increase in the threshold strength of the stimulus indicates that the excitability of the cell:", "opts": ["will increase", "will decrease", "not change", "disappeared", "prolonged"], "ans": 1}, {"q": "The molecular mechanism that ensures the constant removal of sodium ions from the cytoplasm and the introduction of potassium ions into it is called:", "opts": ["potential-controlled sodium channel", "non-specific sodium-potassium channel", "energy-dependent sodium channel", "sodium-potassium pump", "leak channel"], "ans": 3}, {"q": "Action potential is:", "opts": ["electrostatic gradient for potassium and sodium", "potential of the outer surface of the cell at rest", "fast spreading process, accompanied by recharging of the cell membrane", "changes in membrane potential under the action of subthreshold stimulus", "long-term depolarization of the membrane"], "ans": 2}, {"q": "Membrane permeability for sodium ions during depolarization phase of action potential:", "opts": ["increase sharply", "sharply decrease", "not significantly changed", "increases smoothly", "gradually decreases"], "ans": 0}, {"q": "The movement of ions through the membrane along the concentration gradient, which does not require direct energy consumption, is called:", "opts": ["pinocytosis", "passive transport", "active transport", "by return transport", "exocytosis"], "ans": 1}, {"q": "The level of membrane potential at which the local potential is transformed into an action potential is called:", "opts": ["resting membrane potential", "critical level of depolarization", "hyperpolarization", "critical level of hyperpolarization", "depolarization"], "ans": 1}, {"q": "With an increase in potassium concentration in the extracellular environment, the membrane resting potential of the excitable cell will be:", "opts": ["decrease", "increase", "to remain at the initial level", "be gradually increased to the zero level", "be gradually increased to a critical level"], "ans": 0}, {"q": "Excitability is called – the ability of the tissue to respond to the action of the stimulus:", "opts": ["changes in blood flow", "increased metabolism", "temperature reduction", "generation of action potential", "activation of morphogenesis"], "ans": 3}, {"q": "The phenomenon according to which the response of the excitable system gradually increases to the action of threshold and super threshold stimuli is called the law:", "opts": ["all or nothing", "power-duration", "accommodations", "power relations", "polar"], "ans": 3}, {"q": "The phenomenon, according to which the excitable system on threshold and super threshold irritation meets the maximum possible response, called the law:", "opts": ["power relations", "all or nothing", "power-duration", "accommodations", "polar"], "ans": 1}, {"q": "The duration of a single muscle contraction of the skeletal muscle is equal to:", "opts": ["0.001 s", "0.01 s", "0.05 s", "0.08 s", "0.11 s"], "ans": 4}, {"q": "The duration of the period of shortening of a single muscle contraction of the calf muscle of the frog is equal to:", "opts": ["0.001 s", "0.01 s", "0.05 s", "0.08 s", "0.11 s"], "ans": 2}, {"q": "The duration of the period of relaxation of a single muscle contraction of the calf muscle of the frog is equal to:", "opts": ["0.001 s", "0.01 s", "0.05 s", "0.06 s", "0.11 s"], "ans": 3}, {"q": "The duration of the latent period of a single muscle contraction of the calf muscle of the frog is equal to:", "opts": ["0.001 s", "0.01 s", "0.05 s", "0.08 s", "0.11 s"], "ans": 1}, {"q": "The measure of lability is:", "opts": ["the amplitude of the irritation", "time of irritation", "amplitude of action potentials", "the maximum frequency of the action potentials", "functional lability"], "ans": 3}, {"q": "The ability of tissue to respond to various types of influences by changing its functional status is called:", "opts": ["conductivity", "lability", "irritability", "automatism", "mobility"], "ans": 2}, {"q": "The main properties of excitable tissues are:", "opts": ["excitability, conductivity, lability", "thermal conductivity, thermal stability", "permeability, absorption", "extensibility, plasticity", "elasticity, viscosity"], "ans": 0}, {"q": "Excitability of nerve and muscle cells called the ability to respond to the action of the stimulus:", "opts": ["decrease in the local potential", "changes in metabolism", "increased trace capacity", "generation of action potential", "the increase in receptor potential"], "ans": 3}, {"q": "Excitable tissues include:", "opts": ["muscle, bone, glandular", "bone, nerve, muscle", "muscular, nervous, glandular", "connective, nervous, cartilaginous", "nervous, cartilaginous, glandular"], "ans": 2}, {"q": "The minimum strength of the stimulus necessary and sufficient to obtain a response is called:", "opts": ["subthreshold", "super threshold", "submaximal", "threshold", "super maximum"], "ans": 3}, {"q": "The threshold of excitation of the skeletal muscle is a way to assess its:", "opts": ["activities", "refractorinesses", "excitability", "labilities", "conductivities"], "ans": 2}, {"q": "MRP (membrane resting potential) reflects the potential difference between:", "opts": ["the outer surface of the cell membrane and extracellular medium at rest", "the outer and inner surfaces of the cell membrane at rest", "excited and unexcited portions of the cell membrane at rest", "unexcited and excited portions of the cell membrane at rest", "two excited areas of the cell membrane at rest"], "ans": 1}, {"q": "The action potential of skeletal fiber reflects:", "opts": ["contraction", "excitation", "relaxation", "interaction of actin and myosin", "the process of hydrolysis of ATP in the composition of the fiber"], "ans": 1}, {"q": "The action potential of the excitable cell occurs when:", "opts": ["the decrease of the membrane resting potential for 10 mV", "reduction of RMP by 20 mV", "RMP increase by 10 mV", "increasing the critical level of depolarization by 20 mV", "reduction of RMP to the critical level of depolarization"], "ans": 4}, {"q": "The action of acetylcholine in the synapse is associated with:", "opts": ["hyperpolarization of the postsynaptic membrane", "the depolarization axon terminals", "depolarization of the presynaptic membrane", "accumulation of vesicles with a mediator", "depolarization of the postsynaptic membrane"], "ans": 4}, {"q": "The interaction of acetylcholine with cholinergic receptors mainly increases the permeability of the postsynaptic membrane to ions:", "opts": ["Na+ and Mg+", "K+ and CL -", "Na+", "Ca2+", "all of the above"], "ans": 2}, {"q": "Inactivation of acetylcholine is mainly due to:", "opts": ["hydrolysis by monoamine oxidase", "complete binding of acetylcholine to postsynaptic membrane receptors", "leaching from the synaptic cleft", "reuptake by presynaptic membrane", "hydrolysis by cholinesterase"], "ans": 4}, {"q": "Group A nerve fibers are fibers:", "opts": ["somatic", "vegetative", "sympathetic", "parasympathetic", "metasympathetic"], "ans": 0}, {"q": "Excitation in myelinated nerve fibers spreads:", "opts": ["continuously", "jump from point to point", "continuous or discontinuous - depending on the fiber diameter", "it spreads abruptly from one fiber to another", "from one of Ranvier node  to another"], "ans": 4}, {"q": "Ions get out the sarcoplasmic reticulum of muscle fibers during excitation in the area of protofibril:", "opts": ["potassium", "chlorine", "sodium", "calcium", "magnesium"], "ans": 3}, {"q": "With the contraction of muscle fiber occurs:", "opts": ["the shortening of the myosin filaments", "shortening of actin filaments", "divergence of actin and myosin filaments", "the sliding of filaments along the myosin troponin", "sliding filaments of actin along the myosin"], "ans": 4}, {"q": "Skeletal muscle contraction is initiated by calcium ions coming in:", "opts": ["in the sarcoplasm when excited", "to actin and myosin filaments from sarcoplasmic reticulum", "the filaments of actin and myosin from mitochondria", "into the sarcoplasmic reticulum", "in the mitochondria of the sarcoplasmic reticulum"], "ans": 1}, {"q": "Muscle contraction that occurs when stimulated by a series of super-threshold impulses, in which the interval between impulses is greater than the duration of a single contraction, called:", "opts": ["smooth tetanus", "toothed tetanus", "single contraction", "optimal tetanus", "complete tetanus"], "ans": 2}, {"q": "Muscle contraction in nerve irritation impulses, each of which acts in the phase of relaxation from the action of the previous pulse, called:", "opts": ["smooth tetanus", "summarized by tetanus", "the optimal tetanus", "incomplete tetanus", "complete tetanus"], "ans": 3}, {"q": "Muscle contraction in nerve irritation impulses, each of which acts in the phase of contraction from the action of the previous impulse, called:", "opts": ["smooth tetanus", "summarized by tetanus", "the optimal tetanus", "toothed tetanus", "incomplete tetanus"], "ans": 0}, {"q": "With a small decrease in the concentration of potassium ions in the cytoplasm of the nerve cell, the value of the resting membrane potential:", "opts": ["drops to zero", "will increase slightly", "remain without change", "will decrease", "will increase significantly"], "ans": 3}, {"q": "With an increase in the concentration of potassium ions inside the nerve cell, the value of the rest potential of the cell:", "opts": ["drops to 0", "will increase slightly", "remain without change", "will decrease", "will increase significantly"], "ans": 1}, {"q": "With an increase in the concentration of potassium ions outside the nerve cell, the value of the resting potential of the cell:", "opts": ["drops to 0", "will increase slightly", "remain without change", "will decrease", "will increase significantly"], "ans": 3}, {"q": "With a partial increase in the concentration of sodium ions outside the nerve cell, the value of the rest potential of the cell:", "opts": ["drops to 0", "will increase slightly", "remain without change", "will decrease", "increase to infinity"], "ans": 3}, {"q": "With a partial decrease in the concentration of sodium ions outside the nerve cell, the value of the rest potential of the cell:", "opts": ["drops to 0", "will increase slightly", "remain without change", "will decrease", "increase to infinity"], "ans": 1}, {"q": "Excitability of the membrane with the rapid flow of sodium ions into the cell:", "opts": ["slightly reduced", "significantly increases", "approach zero", "slightly increased", "remains unchanged"], "ans": 2}, {"q": "Excitability of the membrane with a small slow flow of sodium ions into the cell:", "opts": ["slightly reduced", "increases", "completely disappear", "first decreases, then increases slightly", "remains unchanged"], "ans": 1}, {"q": "Local potential is characterized by:", "opts": ["holding along the entire length of muscle or nerve fiber", "a reduction of the amplitude", "increased excitability", "inability to summarize", "submission to the law “all or nothing”"], "ans": 2}, {"q": "Local potential is characterized by:", "opts": ["the decrease in the amplitude of the local potential near the place of irritation", "a reduction of the amplitude", "the decrease in excitability", "inability to summarize", "submission to the law “All or nothing”"], "ans": 0}, {"q": "Local potential is characterized by:", "opts": ["holding along the entire length of muscle or nerve fiber", "holding without amplitude change", "the decrease in excitability", "ability to summarize two local excitations", "submission to the law “All or nothing”"], "ans": 3}, {"q": "Local potential is characterized by:", "opts": ["holding along the entire length of muscle or nerve fiber", "holding without amplitude change", "the decrease in excitability", "inability to summarize", "not submission to the law “All or nothing”"], "ans": 4}, {"q": "At the local response (local potential) the membrane of the excitable cell:", "opts": ["polarizes", "significantly depolarized", "hyperpolarized", "slightly depolarized", "repolarized"], "ans": 3}]}, {"title": "CNS", "icon": "🧠", "questions": [{"q": "The system that provides reception, processing and storage of information about the external and the internal environment of the body is:", "opts": ["breathing system", "circulatory system", "blood system", "nervous system", "system of digestion"], "ans": 3}, {"q": "The place of origin of the action potential in the nerve cell is:", "opts": ["postsynaptic membrane of dendrites", "postsynaptic cell body membrane", "dendritic spines", "the region of the branching of the axon", "axon hillock"], "ans": 4}, {"q": "Action potential in the neuron occurs primarily in:", "opts": ["axo-somatic synapse", "nerve cell dendrites", "axon hillock", "body nerve cells", "axo-axonal synapse"], "ans": 2}, {"q": "If, as a result of summation of axo-somatic synapses, the membrane potential of the axon hillock is shifted to a critical level of depolarization, there is:", "opts": ["hyperpolarization", "depolarization", "TPSP", "action potential", "threshold potential"], "ans": 3}, {"q": "Functionally, neurons are divided into:", "opts": ["unipolar, bipolar, multipolar, pseudounipolar", "afferent, efferent, interneuron", "glial cell, spinal", "bulbar, mesencephalic, cortical", "central, peripheral, intra-organ"], "ans": 2}, {"q": "One neuron can have:", "opts": ["one axon", "two of the axon", "three axon", "four of the axon", "set depending on the type of neuron"], "ans": 0}, {"q": "Neurons are located:", "opts": ["in the cortex", "in the thalamus", "in the hypothalamus", "in the nuclei of the brain stem", "in all listed structures"], "ans": 4}, {"q": "The nerve cell performs:", "opts": ["receptor function", "trophic function", "secretory function", "action potential generation function", "all listed functions"], "ans": 4}, {"q": "Neuromuscular synapse is a specialized structure that provides:", "opts": ["generating an action potential on a neuron", "transfer of excitation from neuron to muscle", "transmission of afferent excitation in the efferent outputs of the nervous centre", "the transmission of efferent excitation on afferent inputs to the nervous centre", "control of muscle contraction process"], "ans": 1}, {"q": "The main excitatory mediator in the central nervous system is:", "opts": ["acetylcholine", "noradrenaline", "serotonin", "glutamin acid", "substance P"], "ans": 3}, {"q": "Excitatory postsynaptic potential (VPSP) develops as a result of the movement of ions into the cell:", "opts": ["chlorine", "sodium's", "kalia", "magnesium's", "calcium's"], "ans": 1}, {"q": "The transformation of the imimpulses frequency in the nerve center (NC) is:", "opts": ["directed propagation of excitation in the Central nervous system", "circulation in the nerve center", "increase or decrease in the output imimpulses frequency compared to the input p imimpulses frequency of the nerve center", "random spread of excitation in the Central nervous system", "afteraction"], "ans": 2}, {"q": "Under the irradiation of excitation in the Central nervous system understand:", "opts": ["propagation of excitation from one NC to another", "change of excitation rhythm in NC", "circulation of excitation in a closed circuit of neurons NC", "the spread of excitation in the feedback channels NC", "increasing the number of imimpulses at the NC output"], "ans": 0}, {"q": "The basis of afteraction in the NC is:", "opts": ["spatial summation of impulses", "transformation of impulses", "successive summation impulses", "impulse circulation in a closed circuit of neurons", "irradiation of excitation in the Central nervous system"], "ans": 3}, {"q": "Excitatory postsynaptic potential (EPSP) is :", "opts": ["slow hyperpolarization of the postsynaptic membrane", "slow depolarization of the postsynaptic membrane", "static polarization of the postsynaptic membrane", "dynamic polarization  of axon hillock", "the potential occurs in the presynaptic endings"], "ans": 1}, {"q": "The inhibitory postsynaptic potential (IPSP) is:", "opts": ["slow depolarization of the postsynaptic membrane", "slow hyperpolarization of the postsynaptic membrane", "static polarization of the postsynaptic membrane", "dynamic polarization of axon hillock", "the potential occurs in the presynaptic endings"], "ans": 1}, {"q": "Inhibitory mediator in the Central nervous system is:", "opts": ["gamma-aminobutyric acid (GABA)", "histamine", "noradrenaline", "serotonin", "acetylcholine"], "ans": 0}, {"q": "Inhibition, in which the axon of the inhibitory neuron provides the inhibitory process through the AXO-axonal synapse, is called:", "opts": ["lateral", "return", "postsynaptic", "presynaptic", "reciprocal"], "ans": 3}, {"q": "The inhibition that occurs on the target neuron as a result of the formation of the inhibitory postsynaptic potential (IPSP) is called:", "opts": ["lateral", "return", "postsynaptic", "presynaptic", "reciprocal"], "ans": 2}, {"q": "The spatial summation of excitation in the CNS is:", "opts": ["summation of excitations in the synapse, coming one after the other with a short interval", "summation of excitations in the synapse, coming one after the other with a large interval", "stabilization of neuron response", "the summation trace of the potentials of a neuron", "summation of ISPS in the zone of axon hillock with simultaneous activation of several synapses located in different parts of the neuron"], "ans": 4}, {"q": "The temporal summation of excitations in Central neurons is:", "opts": ["excitation of several synapses located on the neuron", "summation on the postsynaptic membrane of the ESPS arising under the influence of incoming excitations with an interval less than the duration of one ESPS", "summation of excitations in one synapse, coming one after the other with an interval of more than one EPSP", "the prolongation of the response of the neuron", "the summation trace of the potentials of a neuron"], "ans": 1}, {"q": "The action potential in the myelin fiber spreads:", "opts": ["saltatory", "passive (electrotonic)", "sequentially involving the myelin sheath", "due to the energy of the stimulus", "as a local depolarization process over a short distance"], "ans": 0}, {"q": "The reflex arc is:", "opts": ["structural and functional unit consisting of receptors and effectors organ", "the path linking the CNS and the executive body", "pathway linking receptors to the nerve center", "the pathway that provides nerve impulses from sensory receptors to the nerve center and then to the effectors organ", "pathway linking neurons in the CNS"], "ans": 3}, {"q": "Reflex reaction begins with:", "opts": ["muscle contraction", "Central nervous system excitation", "irritation of sensory receptors", "excitation of motor fibers", "inhibition of activity of sensitive fibers"], "ans": 2}, {"q": "For implementation of a reflex the obligatory link of a reflex arc is:", "opts": ["receptor", "input neurons of the nerve center", "output neurons of the nerve center", "effector", "all parts of the reflex arc are required"], "ans": 4}, {"q": "If you turn off one of the links of the reflex arc, the reflex:", "opts": ["weakens", "disappears", "it is carried out with super-threshold irritation", "it is carried out in the presence of direct communication", "it is carried out in the presence of feedback"], "ans": 1}, {"q": "The cause of one way conduction of excitation in the reflex arc is:", "opts": ["conduction of excitation by afferent fibers", "the initiation of the efferent fibers", "conduction of excitation in the CNS through synapses", "conduction of excitation through the axon of a neuron", "circulation of excitation in closed circuits of neurons"], "ans": 2}, {"q": "The latent period of the reflex is the time from the beginning of the stimulus to:", "opts": ["the end of the stimulus", "excitation of the nerve center (NC)", "the emergence of a response of the effectors organ", "initiation of reverse afferentation", "the completion of a reflex reaction"], "ans": 2}, {"q": "In the reflex arc, the lowest rate of excitation is observed in:", "opts": ["afferent link", "efferent link", "central link", "reverse afferentation link", "receptor link"], "ans": 2}, {"q": "Reciprocal inhibition is:", "opts": ["excitation of motor neurons of the center with the help of inhibitory cells of the nerve center", "inhibition of neurons of a certain center as a result of primary excitation of the antagonist center", "long-term inhibition of neurons of the nerve center in the excitation of neurons of the optic tubercle", "inhibition of excitation propagation within the nerve center", "prolonged inhibition of afferents as a result of fatigue in the Central nervous system"], "ans": 1}, {"q": "The role of the reciprocal inhibition is to:", "opts": ["protective function", "release of the Central nervous system from processing of non-essential information", "ensuring coordination of the work of antagonist centers", "amplification of the input signal entering the nerve center", "reduction of excessive excitation of agonist and antagonist centers"], "ans": 2}, {"q": "Physiological role of inhibition in the Central nervous system is to ensure:", "opts": ["unilateral conduct of excitation", "tonic activity of nerve centers", "coordination of reflex activity", "a wide irradiation of excitation", "animation of excitation"], "ans": 2}, {"q": "Convergence in nerve centers (NC) is:", "opts": ["interaction of heterogeneous excitations on one neuron", "increased activity of the intermediate neuron whose axon ends at the output neuron", "the increase in impulses output neuron upon excitation of neuronal inserted a parallel circuit of neurons", "reducing the number of excited output neurons", "increase in the number of intermediate excited neurons in"], "ans": 0}, {"q": "The principle of feedback is:", "opts": ["excitation movement from receptor to effector", "admission to the Central nervous system information about the state of the environment and the body", "admission in CNS of information about the achieved result during  adaptive activity", "relief reflex response", "increased reflex response after prolonged rhythmic stimulation of the nerve center"], "ans": 2}, {"q": "Negative feedback provides:", "opts": ["strengthening of any function of the body", "stabilization of the controlled constant as part of the functional system", "inhibition of any function of the body", "animation of excitations", "movement of excitation along the ring circuits of neurons"], "ans": 1}, {"q": "The excitability of the dominant center is usually:", "opts": ["reduced", "increased", "not changed from the original state", "increases only under the influence of adrenaline", "first declines, then rises"], "ans": 1}, {"q": "In the process of dominant formation its receptive field is usually:", "opts": ["decreases", "increases", "does not change", "narrows to excitations of the sensory modalities", "narrows to excitations of biological modalities"], "ans": 1}, {"q": "Dominant is called:", "opts": ["a temporary focus of excitation in the Central nervous system, which by the mechanism of animation excites other NC", "a permanent focus of the dominant excitation in the Central nervous system, which by the mechanism of irradiation excites other NC", "the focus of the dominant excitation in the Central nervous system, temporarily subordinating other centers", "the focus of excitation in the Central nervous system, switching nerve imimpulses from afferent neuron to efferent", "the focus of excitation in the Central nervous system, switching nerve imimpulses from the efferent neuron to the afferent neurons of the center-agonist"], "ans": 2}, {"q": "The functional system is:", "opts": ["dynamic association of different parts of the Central nervous system and peripheral effectors to achieve beneficial results for the body", "temporary association of excited nerve centers that cooperate to perform a reflex reaction", "the body's response to stimulation of receptors, carried out with the participation of the nervous system", "the presence in the central nervous system foci of excitation, which determine the direction and nature of body functions", "unification of physiological systems in response to various stimuli"], "ans": 0}, {"q": "Electroencephalography is a recording method:", "opts": ["total electrical activity of the brain", "action potentials of individual neurons", "postsynaptic potentials-excitatory, inhibitory", "electrical activity of glial brain cells", "electrical activity of nerve conductors in the brain"], "ans": 0}, {"q": "Desynchronization of the electroencephalogram is:", "opts": ["the presence of alpha rhythm in a state of physical and emotional rest", "the presence of theta rhythm with prolonged emotional stress and shallow sleep", "presence of Delta rhythm during deep sleep", "the appearance of high-frequency low-amplitude waves of beta rhythm, transforming alpha rhythm under the influence of sensory stimulation, intellectual and emotional stress of a person", "the presence of beta rhythm at rest"], "ans": 3}, {"q": "The predominance of alpha rhythm on the electroencephalogram is typical for:", "opts": ["states of physical and emotional peace of a person", "deep sleep", "fatigue and shallow sleep", "high brain activity with sensory stimulation, intellectual and emotional stress", "drugging sleep"], "ans": 0}, {"q": "The predominance of beta rhythm on the electroencephalogram is typical for:", "opts": ["States of physical and emotional peace", "deep sleep", "fatigue and shallow sleep", "high brain activity", "drugging sleep"], "ans": 3}, {"q": "The increase in the proportion of theta rhythm on the electroencephalogram is typical for:", "opts": ["states of physical and emotional peace", "deep sleep", "fatigue and shallow sleep", "high brain activity with sensory stimulation, intellectual and emotional stress", "drugging sleep"], "ans": 2}, {"q": "In patients with inhibition of the activity of the medial nuclei of the hypothalamus can be observed:", "opts": ["unstable posture", "increased appetite", "speech disorder", "hyperkinesis", "gipokineziu"], "ans": 1}, {"q": "The manifestation of the blockade of the ascending activating influence of the reticular formation will be:", "opts": ["hyperreflexia", "coma", "violation of coordination of movements", "visual disturbance", "occurrence of seizures"], "ans": 1}, {"q": "Muscle spindles (receptors) are sensors:", "opts": ["the length of the muscle", "muscle tension", "the provisions of the joint", "human movement in space", "angle of limb flexion"], "ans": 0}, {"q": "Excitation of the muscle spindle (receptor) is caused by:", "opts": ["stretching of the muscles", "muscle contraction", "directly by excitation of the alpha-motor neuron of the motor center", "braking of the corresponding gamma-motor neuron", "excitation of neurons in the cerebral cortex"], "ans": 0}, {"q": "Extrafusal (working) muscle fibers are innervated:", "opts": ["spinal interneurons", "gamma-motor neurons", "neurons in the pyramidal tract", "neurons in the vestibulospinal tract", "alpha motor neurons"], "ans": 4}, {"q": "The intrafusal fibers of the muscle receptor are innervated:", "opts": ["alpha motor neurons", "interneurons of the spinal motor center", "gamma-motor neurons", "neurons in the pyramidal tract", "neurons in the vestibulospinal tract", "The bodies of alpha-motor neurons are located in the spinal cord in:", "the rear horns", "lateral horns", "the anterior horns of the", "gelatinases substance", "intermediate plate"], "ans": 2}, {"q": "Under the \"motor unit\" understand:", "opts": ["motor neurons of the anterior horns of the gray matter of the spinal cord", "all neurons in the spinal cord segment", "neurons innervating the muscle", "motor neuron and muscle fibers innervated by it", "sensitive neuron and receptor"], "ans": 3}, {"q": "The term \"motor neuron pool\" refers to:", "opts": ["all motor neurons of the spinal cord segment", "a set of motor neurons innervating a muscle", "all motor fibers exiting the spinal cord segment", "all sensitive fibers entering the spinal cord", "all sensory and motor fibers associated with the spinal cord segment"], "ans": 1}, {"q": "The bodies of gamma-motor neurons are located in the horns of the spinal cord:", "opts": ["rear", "side", "anterior", "gelatinases substance", "intermediate plate"], "ans": 2}, {"q": "The leading mechanism in providing skeletal muscle tone is:", "opts": ["humoral", "reflex", "metabolic", "myogenic", "hormonal"], "ans": 1}, {"q": "When cutting the anterior roots of the spinal cord muscle tone:", "opts": ["hardly change", "extensor skyrocket", "moderately reduced", "disappears", "flexors will increase"], "ans": 3}, {"q": "With the destruction of the anterior horns of the spinal cord in the corresponding zone of innervation will be observed:", "opts": ["loss of voluntary movements while maintaining reflexes", "loss of movement and increased muscle tone", "complete loss of sensitivity while maintaining reflexes", "complete loss of movement and muscle tone", "loss of sensation and movement"], "ans": 3}, {"q": "The arc of the swallowing reflex closes:", "opts": ["in the sacral spinal cord", "at the level of the medulla oblongata", "in the cervical spinal cord", "in the lumbar spinal cord", "at the midbrain level"], "ans": 1}, {"q": "The arc of the ulnar tendon reflex closes:", "opts": ["in the sacral spinal cord", "at the level of the medulla oblongata", "in the cervical spinal cord", "in the lumbar spinal cord", "at the midbrain level"], "ans": 2}, {"q": "The arc of pupillary reflex closes:", "opts": ["in the sacral spinal cord", "at the level of the medulla oblongata", "in the cervical spinal cord", "in the lumbar spinal cord", "at the midbrain level"], "ans": 4}, {"q": "The arch of the Achilles reflex closes:", "opts": ["in the sacral spinal cord", "at the level of the medulla oblongata", "in the cervical spinal cord", "in the lumbar spinal cord", "at the midbrain level"], "ans": 0}, {"q": "The arc of the knee reflex closes:", "opts": ["in the sacral spinal cord", "at the level of the medulla oblongata", "in the cervical spinal cord", "in the lumbar spinal cord", "at the midbrain level"], "ans": 3}, {"q": "The vestibulospinal tract has an exciting effect:", "opts": ["on alpha and gamma motor neurons of extensors and flexors", "mainly on alpha-motoneurons of extensors", "on gamma-motor neurons of extensors and flexors", "on inhibitory neurons that provide a reciprocal reflex", "exclusively on gamma-motoneurons of flexors"], "ans": 1}, {"q": "The rubrospinal tract has a stimulating effect:", "opts": ["alpha - and gamma-motoneurons of flexors", "only on flexor alpha motor neurons", "alpha motor neurons of extensors only", "on inhibitory neurons that provide a reciprocal reflex", "exclusively on gamma-motoneurons of flexors"], "ans": 0}, {"q": "Increased muscle tone extensors observed in the experiment in the animal:", "opts": ["cortical", "diencephalic", "mesencephalic", "bulbar", "spinal"], "ans": 3}, {"q": "Reflexes that maintain posture during movement, referred to as:", "opts": ["static (postural-tonic)", "rectifier", "vegetative", "statokinetic", "spinal"], "ans": 3}, {"q": "After damage of the cerebellum takes place:", "opts": ["agnosia (disorder of recognition)", "frustration of mentality", "memory disorder", "ataxia and dyslexia (movement and speech disorders)", "visual and auditory disorders"], "ans": 3}, {"q": "After damage of the basal nuclei observed:", "opts": ["sudden numbness", "pathological thirst", "hyperkinesis and hypertonicity", "loss of consciousness", "eating disorders"], "ans": 2}, {"q": "In persons with lesions of the basal nuclei is broken:", "opts": ["regulation of vegetative reactions", "providing Gnostic (cognitive) processes", "motor activity", "carrying out afferent imimpulses from receptors", "all listed functions"], "ans": 2}, {"q": "With a constant daily tremor there is a violation of functions:", "opts": ["hippocampus", "striatum", "thalamus", "tonsils", "hypothalamus"], "ans": 1}, {"q": "Bilateral damage of the hippocampus is accompanied by violations:", "opts": ["memories", "movements'", "consciousnesses", "speech perception", "slow sleep"], "ans": 0}, {"q": "The pyramidal system, which regulates mainly the phasic activity of the muscles, includes:", "opts": ["cortico-spinal tract", "cortico-rubral tract", "cortico-reticular tract", "the spinal tract", "rubro-spinal tract"], "ans": 0}, {"q": "Motor zones of the cerebral cortex are localized in", "opts": ["posterior Central gyrus", "anterior Central gyrus", "frontal lobe of the cerebral cortex", "temporal lobe of the cerebral cortex", "occipital lobe of the cerebral cortex"], "ans": 1}, {"q": "The main structure of the Central nervous system responsible for the formation of voluntary movements is:", "opts": ["spinal cord", "medulla", "limbic system", "hypothalamus", "cerebral cortex"], "ans": 0}, {"q": "The auditory sensory zone of the cerebral cortex is located in:", "opts": ["posterior Central gyrus", "anterior Central gyrus", "frontal lobe of the cerebral cortex", "temporal lobe of the cerebral cortex", "occipital lobe of the cerebral cortex"], "ans": 3}, {"q": "The visual sensory zone of the cerebral cortex is located in:", "opts": ["posterior Central gyrus", "anterior Central gyrus", "frontal lobe of the cerebral cortex", "temporal lobe of the cerebral cortex", "occipital lobe of the cerebral cortex", "The orbito-frontal lobe of the cerebral cortex provides function:", "auditory", "visual", "vestibular", "somatosensory", "olfactory"], "ans": 4}, {"q": "The left hemisphere of right-handers provides:", "opts": ["visual-auditory associations", "REM sleep", "emotional memory", "speech", "hemispheric transfer of information"], "ans": 3}, {"q": "The right hemisphere in right-handed people provides:", "opts": ["visual-auditory Association", "REM sleep", "slow motion", "figurative thinking", "hemispheric transfer of information"], "ans": 3}, {"q": "The frontal cortex of the cerebral hemispheres provides:", "opts": ["visual-auditory Association", "REM sleep", "emotional memory", "associative thinking", "hemispheric transfer of information"], "ans": 3}, {"q": "The divisions of the limbic cortex provide:", "opts": ["visual-auditory Association", "REM sleep", "emotional memory", "thirst and hunger", "hemispheric transfer of information"], "ans": 2}, {"q": "The occipital and temporal portions of the cerebral cortex provide:", "opts": ["visual-auditory associations", "REM sleep", "emotional memory", "formation of thirst and hunger", "hemispheric transfer of information"], "ans": 0}, {"q": "The vital structure of the medulla oblongata is:", "opts": ["pnevmaticheskie center", "subcortical visual center", "cardiovascular center", "center of pupillary reflex", "the centre of the vagus nerve"], "ans": 3}, {"q": "Thalamic nuclei contain:", "opts": ["relay centers of visual sensitivity", "higher centers of auditory sensitivity", "centers that have a depressing effect on skeletal muscle tone", "relay centers of olfactory sensitivity", "centers of regulation of eating behavior"], "ans": 0}, {"q": "The manifestation of increased activity of the striatum is:", "opts": ["hypertonicity of muscles extensor", "hyperkinesis", "atony", "akinesia", "hypertonicity of the flexors"], "ans": 3}, {"q": "A characteristic symptom of cerebellum removal is:", "opts": ["lack of knee reflex", "anorexia", "ataxia", "aphagia", "absence of pupillary reflex"], "ans": 2}, {"q": "The most striking manifestation of the destruction of the reticular formation of the midbrain is:", "opts": ["hyperreflexia", "coma", "violation of coordination of movements", "nystagmus", "hypertonus"], "ans": 1}]}, {"title": "Heart", "icon": "❤️", "questions": [{"q": "The property of automation have:", "opts": ["working myocardial cells", "cells of the cardiac conduction system", "heart valve", "cells of the endocardium", "cells of the epicardium"], "ans": 1}, {"q": "Automatism of the heart is called the ability to:", "opts": ["of myocardium to contract", "excited of myocardium by the action of stimuli", "periodic excitation of the heart under the influence of processes occurring in them", "of the myocardium to conduct the excitation", "contraction of the  heart by «all-or-nothing law»"], "ans": 2}, {"q": "Automatism is the ability of the heart to:", "opts": ["myocardium contraction under the influence of electric current", "excitation of myocardium by the action of stimuli", "conduction of excitation in myocardium", "contraction of the  heart by the law «all-or-nothing law»", "isolated heart to contracts without any outside influences"], "ans": 4}, {"q": "Automatism of the heart is an ability:", "opts": ["generate action potentials (AP) without external stimulation", "increase the length without breaking the structure", "restore the original size of the heart after the termination of the deforming force", "ability to form on the membrane MDD", "ability to shrink under the influence of AP"], "ans": 0}, {"q": "The sino-atrial node is located in:", "opts": ["left atrium at the mouth of the pulmonary veins", "right atrium at the mouth of the hollow veins", "right atrium near the atrioventricular septum", "the left atrium near the atrioventricular septum", "interatrial septum"], "ans": 1}, {"q": "Pacemaker of the heart in a healthy person is:", "opts": ["sino-atrial node", "atrioventricular node", "bundle of His", "Purkinje fibers", "right and left bundle branch block"], "ans": 0}, {"q": "The first-order pacemaker in the heart is in:", "opts": ["atrioventricular node", "Purkinje fibers", "the left leg of bundle branch block", "sinoatrial node", "the right leg of bundle branch block"], "ans": 3}, {"q": "The cause of the action potential (AP) of the sinoatrial node pacemaker cells is:", "opts": ["AP of repolarization contractile myocardium of the atria", "repolarization of ventricular myocardial cells", "depolarization of AP cells of the atrio-ventricular node", "slow diastolic depolarization", "the hyperpolarization activated AP contractile myocardium of the atria"], "ans": 3}, {"q": "For pacemaker cells, a characteristic feature of their action potential is the presence of a phase:", "opts": ["plateau", "slow diastolic depolarization", "rapid depolarization", "quick repolarization", "hyperpolarizations"], "ans": 1}, {"q": "Slow diastolic depolarization is characteristic:", "opts": ["contractile cardiomyocytes of ventricles", "contractile cardiomyocytes of the atria", "the atypical cardiomyocytes", "cells of the endocardium", "neurons in the intramural ganglia of the heart"], "ans": 2}, {"q": "Spontaneous impulses in the sino-atrial node occur with a frequency of:", "opts": ["20 pulses / min", "40-50 pulses / min", "60-80 pulses / min", "1-2 pulses / sec", "90-100 pulses / sec"], "ans": 2}, {"q": "Spontaneous impulses in the atrioventricular node romp with frequency:", "opts": ["20 pulses / min", "60-80 pulses / min", "40-50 pulses / min", "1-2 pulses / sec", "90-100 pulses / sec"], "ans": 2}, {"q": "The functional significance of atrioventricular delay is to provide:", "opts": ["normal heart rate", "sufficient blood filling of the atria", "correct sequence of atrial and ventricular contractions", "optimal blood supply to the myocardium", "the necessary strength of the ventricular contractions"], "ans": 2}, {"q": "The lowest rate of excitation from the sino-atrial node to the ventricular myocardium is observed in:", "opts": ["the upper part of the atrioventricular node", "the bundle of His", "Purkinje fibers", "the myocardium of the atria", "the myocardium of the ventricles"], "ans": 0}, {"q": "The phase of depolarization of the action potential of a typical cardiomyocyte is determined by ion currents:", "opts": ["calcium and magnesium", "potassium", "magnesium", "sodium", "potassium and calcium"], "ans": 3}, {"q": "The protodiastolic period is a time:", "opts": ["atrial contractions", "expelling blood from the atria", "expulsion of blood from the ventricles", "from beginning to end ventricular relaxation", "from the beginning of ventricular relaxation to the closure of the semilunar valves"], "ans": 4}, {"q": "The plateau phase of the action potential of a typical cardiomyocyte is determined mainly by ion currents:", "opts": ["potassium and chlorine", "sodium, calcium and chlorine", "calcium and magnesium", "calcium and potassium", "sodium and chlorine"], "ans": 3}, {"q": "To cause the excitation of a typical cardiomyocyte in the phase of relative refractoriness, the stimulus must be:", "opts": ["subthreshold", "threshold", "superthreshold", "below subthreshold", "long on time"], "ans": 2}, {"q": "The chronotropic effect in the activity of the heart is a change:", "opts": ["the conductivity of the myocardium", "power cuts", "the excitability of myocardium", "heart rate", "the tone of the myocardium"], "ans": 3}, {"q": "Dromotropic effect in the activity of the heart is change:", "opts": ["the conductivity of the myocardium", "power cuts", "the excitability of myocardium", "heart rate", "the tone of the myocardium"], "ans": 0}, {"q": "Starling's law is:", "opts": ["reduction of heart contraction force in moderate stretching of cardiomyocytes in diastole", "increasing the strength of heart contraction in moderate stretching of cardiomyocytes in diastole", "increasing the strength of the heart contraction with a moderate decrease in aortic pressure", "increased heart rate with increased pressure at the mouth of the hollow veins", "increased heart rate with increased aortic pressure"], "ans": 1}, {"q": "The heart muscle observe «the all - or-nothing» law by having:", "opts": ["nexus (gap junctions between cardiomyocytes)", "phase \"plateau\" AP contractile cardiomyocytes", "the atrioventricular delay of the excitation", "long duration AP of contractile cardiomyocytes", "cardiac conduction system"], "ans": 0}, {"q": "The long duration of the absolute refractory period of the heart muscle provides:", "opts": ["impossibility of tetanic contraction", "the ability to shrink under «the all-or-nothing law»", "ability to shrink under the Frank-Starling law", "rapid conduction of excitation through the heart muscle", "the possibility of formation of tetanus"], "ans": 0}, {"q": "The occurrence of an extraordinary contraction of the heart (extrasystole) is impossible during ventricular systole due to:", "opts": ["atrioventricular delay of the excitation", "the gradient of automaticity", "nexuses", "prolonged refractory period of myocardium", "low rate of excitation of the myocardium"], "ans": 3}, {"q": "Reducing the steepness of the rise of slow diastolic depolarization of AP cells of the sinoatrial node will lead to:", "opts": ["heart rate reduction", "increased heart rate", "irregular heartbeat", "batmotropnoe negative effect", "reducing the strength of the heartbeat"], "ans": 0}, {"q": "Working cardiomyocyte provides:", "opts": ["pulse generation in the sinus node", "interaction of cardiomyocytes", "production of biologically active substances", "contractile function of the heart", "conduction of excitation in conduction system"], "ans": 3}, {"q": "In the phase of depolarization of the action potential of the working cardiomyocyte occurs:    calcium entry into the cell and rapid potassium exit from the cell", "opts": ["potassium output from the cell", "opening of potentials-dependent sodium and calcium channels, sodium and calcium entry    into the cell", "passive output of potassium ions from the cell", "stabilization of calcium input current into the cell and potassium output current from the cell"], "ans": 2}, {"q": "In the repolarization phase of the action potential of the working cardiomyocyte occurs:", "opts": ["calcium output from the cell, as well as potassium output from the cell through leakage channels", "potassium output from the cell", "discovery of potential-dependent sodium and calcium channels", "passive entry of potassium ions into the cell", "slowing the incoming current of calcium into the cell and the current of potassium from the cell"], "ans": 1}, {"q": "Myocardium is not capable of tetanic contractions due to:", "opts": ["the presence of functional syncytium", "the presence of gradient automaticity", "long period of absolute refractoriness", "the presence of automaticity", "transient reduction in myocardial regions"], "ans": 2}, {"q": "The transition of excitation from cardiomyocyte to cardiomyocyte is provided:", "opts": ["chemical synapses", "intermediate contacts", "desmosomes", "blackout contacts", "annular contacts (the nexus)"], "ans": 4}, {"q": "An increase in the duration of slow diastolic depolarization of AP cells of the sino-atrial node leads to:", "opts": ["heart rate reduction", "increased heart rate", "heart rate changes", "bathmotropic negative effect", "increase the strength of the heartbeat."], "ans": 0}, {"q": "P-cells (pacemaker cells) of the sino-atrial node provide:", "opts": ["generation of electrical impulses", "interaction of cardiomyocytes", "production of biologically active substances", "contractile function of the heart", "conduction of excitation by ventricular myocardium"], "ans": 0}, {"q": "During the plateau phase (slow repolarization) of the cardiomyocyte occurs:", "opts": ["calcium entry into the cell and rapid sodium exit from the cell through potential-dependent    channels", "potassium output from the cell", "discovery of potential-dependent sodium and calcium channels", "passive output of potassium ions from the cell", "stabilization of calcium input current into the cell and potassium output current from the cell"], "ans": 4}, {"q": "Purkinje cells (fibers) provide:", "opts": ["generation of an electric pulse", "interaction of cardiomyocytes", "production of biologically active substances", "contractile function of the heart", "conduction of excitation to contractile cardiomyocytes"], "ans": 4}, {"q": "Secretory cardiomyocytes provide:", "opts": ["generation of an electric pulse", "interactions of cardiomyocytes", "production of biologically active substances", "contractile function of the heart", "conduction of excitation to contractile cardiomyocytes"], "ans": 2}, {"q": "During the phase of depolarization of action potential excitability of cardiomyocytes:", "opts": ["is equal to zero (period of absolute refractoriness)", "gradually increases (the period of relative refractoriness)", "normal", "increased in comparison with the norm (period of exaltation)", "gradually decreases (period of accommodation)"], "ans": 0}, {"q": "In the phase of slow repolarization (plateau phase) of the action potential excitability of cardiomyocytes :", "opts": ["gradually increases (the period of relative refractoriness)", "normal", "is equal to zero (period of absolute refractoriness)", "increased in comparison with the norm (period of exaltation)", "gradually decreases (period of accommodation)"], "ans": 2}, {"q": "How does the excitability of cardiomyocytes at the end of the rapid (final) phase of repolarization:", "opts": ["begins to rise smoothly (period of relative refractoriness)", "normal", "zero (period of absolute refractoriness)", "increased in comparison with the norm (period of exaltation)", "gradually decreases (period of accommodation)"], "ans": 0}, {"q": "During the phase of initial partial repolarization the excitability of the cardiomyocyte corresponds to:", "opts": ["absolute refractoriness", "normal excitability", "relative refractoriness", "supernormal excitability", "subnormal excitability"], "ans": 0}, {"q": "Working cardiomyocyte performs the function:", "opts": ["receptor", "reflex", "endocrine", "contractile", "protective"], "ans": 3}, {"q": "At the beginning of the systole of the atria:", "opts": ["atrioventricular valves closed, semilunar valves open", "atrioventricular valves open, semilunar valves closed", "atrioventricular valves closed, semilunar valves closed", "atrioventricular valves open, semilunar valves open", "only aortic valve closed"], "ans": 1}, {"q": "In systole the atria:", "opts": ["atrioventricular valves closed, semilunar valves open", "atrioventricular valves open, semilunar valves closed", "atrioventricular valves closed, semilunar valves closed", "atrioventricular valves open, semilunar valves open", "only aortic valve closed"], "ans": 1}, {"q": "In the phase of rapid ejection of blood from the ventricles:", "opts": ["atrioventricular valves closed, semilunar valves open", "atrioventricular valves open, semilunar valves closed", "atrioventricular valves closed, semilunar valves closed", "atrioventricular valves open, semilunar valves open", "mitral valve open, aortic valve closed"], "ans": 0}, {"q": "During the ventricular filling period:", "opts": ["atrioventricular valves closed, semilunar valves open", "atrioventricular valves open, semilunar valves closed", "atrioventricular valves closed, semilunar valves closed", "atrioventricular valves open, semilunar valves open", "mitral valve open, aortic valve closed"], "ans": 1}, {"q": "In the period of isometric relaxation:", "opts": ["atrioventricular valves closed, semilunar valves open", "atrioventricular valves open, semilunar valves closed", "atrioventricular valves closed, semilunar valves closed", "atrioventricular valves open, semilunar valves open", "mitral valve open, aortic valve closed"], "ans": 2}, {"q": "The sinoatrial node typically generates pulses with a frequency of:", "opts": ["30-40 pulses / min", "15-20 pulses / min", "40-50 pulses / min", "25 to 30 pulses/min.", "60-80 pulse/min."], "ans": 4}, {"q": "The atrioventricular node typically generates pulses at a frequency of:", "opts": ["30-35 pulses/min.", "15-20 pulses / min", "40-50 pulses / min", "25 to 30 pulses/min.", "60-80 pulses/min."], "ans": 2}, {"q": "The bundle of His beam can generate pulses with a frequency of:", "opts": ["30-40 pulses / min", "5-10 pulses / min", "50-60 pulses / min", "60-70 pulses / min", "70-80 pulses / min"], "ans": 0}, {"q": "The atrioventricular node conducts excitation at a rate of", "opts": ["0.8-1 m / s", "2-4 m / s", "0.8-0.9 m / s", "0.02-0.04 m / s", "5-6 m / s"], "ans": 3}, {"q": "At a heart rate of 75 beats / min, the duration of atrial systole is:", "opts": ["0.47 seconds", "0.1 seconds", "0.33 seconds", "0.35 seconds", "0.25 seconds"], "ans": 1}, {"q": "At a heart rate of 75 beats/min, the duration of ventricular systole is:", "opts": ["0.7 seconds", "0.1 seconds", "0.33  seconds", "0.35 seconds", "0.25 seconds"], "ans": 2}, {"q": "At a heart rate of 75 beats/min, the duration of period of ejection is:", "opts": ["0.47 seconds", "0.1 seconds", "0.33 seconds", "0.35 seconds", "0.25   seconds"], "ans": 4}, {"q": "At a heart rate of 75 beats/min, the duration of ventricular diastole is:", "opts": ["0.47 seconds", "0.1 seconds", "0.33 seconds", "0.35 seconds", "0.25   seconds"], "ans": 0}, {"q": "The elasticity of the heart muscle is its ability:", "opts": ["to generate AP without external stimulation", "increase the length without breaking the structure", "restore the original length after the termination of the tensile force", "to be excited under the influence of mechanical stretching", "reduction under the influence of mechanical irritation"], "ans": 2}, {"q": "The extensibility of the heart muscle is its ability:", "opts": ["generate AP without external influence", "increase the length under the action of tensile force without irreversible damage to the structure of the fibers", "restore the original length of the fibers during their stretching", "to be excited under the influence of mechanical stretching", "reduction under the influence of mechanical irritation"], "ans": 1}, {"q": "In the right atrium fall:", "opts": ["aorta", "pulmonary trunk", "pulmonary vein", "vena  cava", "coronary artery"], "ans": 3}, {"q": "In the left atrium fall:", "opts": ["aorta", "pulmonary trunk", "pulmonary veins", "vena cava", "coronary artery"], "ans": 2}, {"q": "Out of the right ventricle:", "opts": ["aorta", "pulmonary trunk", "pulmonary vein", "vena cava", "coronary artery"], "ans": 1}, {"q": "Out of the left ventricle:", "opts": ["aorta", "pulmonary trunk", "pulmonary vein", "vena cava", "coronary artery"], "ans": 0}, {"q": "At the beginning the phase of the rapid ejection the blood pressure in the left ventricle is:", "opts": ["2-3 mmHg", "120-130 mmHg", "80-90 mmHg", "0 mmHg", "10-20 mmHg"], "ans": 2}, {"q": "During left atrial systole, blood pressure in the left ventricle reaches a value of:", "opts": ["25-30 mm Hg", "70-80 mm Hg", "5-12 mm Hg", "15-20 mm Hg", "100-130 mmHg"], "ans": 2}, {"q": "At the apex of the ventricular systole, the pressure in the left ventricle reaches:", "opts": ["70-80 mm Hg", "25-30 mm Hg", "120-130 mmHg", "5-8 mm Hg", "10-20 mm Hg"], "ans": 2}, {"q": "The aortic valve breaks off at blood pressure in the left ventricle:", "opts": ["about 120-130 mm Hg", "more than 25-30 mm Hg", "about 70-80 mm Hg", "less than 7-10 mmHg", "less than 25-30 mm Hg"], "ans": 2}, {"q": "Semilunar valves open:", "opts": ["at the end of the protodiastolic period", "on the border of periods of relaxation and filling of ventricles", "on the border of periods of tension and ejection", "at the end of the asynchronous contraction phase", "at the beginning of atrial systole"], "ans": 2}, {"q": "All heart valves are closed in phases:", "opts": ["fast and slow ejection of blood", "systole of the atria", "isometric contraction and isometric relaxation", "general diastole of the heart", "fast and slow filling"], "ans": 2}, {"q": "Atrioventricular valves in period to the beginning of the cardiac cycle:", "opts": ["close", "left closed, right open", "open", "left open, right closed", "first open, then closed"], "ans": 2}, {"q": "Atrioventricular valves open:", "opts": ["on the border of periods of tension and ejection", "at the border of the isometric relaxation and rapid filling phases", "at the phase boundary of asynchronous and isometric contraction", "at the end of protodiastolic phase", "at the end of atrial systole"], "ans": 1}, {"q": "The reason for the opening of the atrioventricular valves is:", "opts": ["increase the tension of the tendon strands", "lowering blood pressure in the atria", "increased blood pressure in the ventricles", "blood pressure difference between atria and ventricles", "relaxation of tension of tendon threads"], "ans": 3}, {"q": "Long compensatory pause occurs with extrasystole:", "opts": ["atrial", "sinus", "ventricular", "sino-atrial", "atrio-ventricular"], "ans": 2}, {"q": "On the electrocardiogram in humans can not be judged on:", "opts": ["the strength of atrial and ventricular contractions", "heart rate", "localization lead pacemaker", "excitation rates in the atrioventricular node", "features of excitation in the legs of the bundle of His"], "ans": 0}, {"q": "According to the electrocardiogram can be estimated:", "opts": ["on the power of heart contraction", "on the parameters of cardiac output", "about features of carrying out excitation on a heart muscle", "about heart tones", "about the heart valves"], "ans": 2}, {"q": "The P wave on the electrocardiogram reflects:", "opts": ["excitation of the ventricles", "the repolarization of the ventricles", "features of excitation propagation through the atria", "the hyperpolarization atrial", "the hyperpolarization ventricles"], "ans": 2}, {"q": "QRS complex on electrocardiogram reflects:", "opts": ["excitation of the atria", "the repolarization of the ventricles", "excitation of the ventricles", "the hyperpolarization ventricles", "the hyperpolarization atrial"], "ans": 2}, {"q": "The T wave on the electrocardiogram reflects:", "opts": ["excitation of the atria", "excitation of the ventricles", "the repolarization of the ventricles", "the hyperpolarization ventricles", "the hyperpolarization atrial"], "ans": 2}, {"q": "The time of excitation from the P wave to the ventricular myocardium is characterized by an ECG:", "opts": ["duration of P-Q interval", "duration of the P-Q segment", "duration of QRS complex", "duration of T-P interval", "duration of R-R interval"], "ans": 1}, {"q": "The time of excitation of the atria is characterized by:", "opts": ["the duration of the P wave", "duration of the P-Q segment", "duration of P-Q interval", "duration of T-P interval", "duration of R-R interval"], "ans": 0}, {"q": "Ι standard lead ECG in Eindhoven:", "opts": ["right hand-left hand", "right leg – right leg", "right arm-left leg", "right leg-left leg", "left leg-left hand"], "ans": 0}, {"q": "II standard lead ECG in Eindhove :", "opts": ["right hand-left hand", "right leg – right leg", "right arm-left leg", "right leg-left leg", "left leg-left hand"], "ans": 2}, {"q": "Registration of heart sounds and tones can be carried out using:", "opts": ["scintigraphies", "phonocardiographies", "echocardiographies", "electrocardiographies", "sphygmographie"], "ans": 1}, {"q": "The R wave on the ECG reflects:", "opts": ["propagation of excitation through the atria", "propagation of excitation from the atria to the ventricles", "propagation of excitation through the ventricles", "electrical systole of the heart", "electrical diastole of the heart"], "ans": 2}, {"q": "QT interval on ECG reflects:", "opts": ["propagation of excitation through the atria", "propagation of excitation from the atria to the ventricles", "propagation of excitation through the ventricles", "electrical systole of the heart", "electrical diastole of the heart"], "ans": 3}, {"q": "The method of investigation of the heart, based on the analysis of the total electrical potential, is:", "opts": ["auscultation of heart tones", "phonocardiographies", "echocardiographies", "electrocardiographies", "sphygmographie"], "ans": 3}, {"q": "At the closing the semilunar valves occurs:", "opts": ["I tone", "II tone", "systolic murmur", "III tone", "IV tone"], "ans": 1}, {"q": "At the closing of the atrioventricular valves occurs:", "opts": ["I tone", "II tone", "diastolic murmur", "III tone", "the IV tone"], "ans": 0}, {"q": "The I-th tone of the heart occurs in:", "opts": ["the phase of rapid filling of the ventricles", "systole of the atria", "systole of  the ventricles", "the phase of slow filling of the ventricles", "protodiastolic period"], "ans": 2}, {"q": "II-th tone of the heart:", "opts": ["at the opening the semilunar valves", "at the closing the atrioventricular valves", "at the closure of the semilunar valves", "at the opening the atrioventricular valves at the time of closing the semilunar valves", "at the opening and the atrioventricular valves, and the semilunar valves"], "ans": 2}, {"q": "III-th tone of the heart is recorded on the phonocardiogram in:", "opts": ["diastole of the ventricles", "diastole of the atria", "the phase of rapid filling of the ventricles", "the phase of slow filling of the ventricles", "presystole period"], "ans": 2}, {"q": "The IV-th tone of the heart is recorded on the phonocardiogram in:", "opts": ["the phase of rapid filling of the ventricles", "the phase of slow filling of the ventricles", "with atrial contraction and additional blood flow to the ventricles", "diastole of the atria", "systole of the ventricles"], "ans": 2}, {"q": "In the atrial systole occurs:", "opts": ["I tone", "II tone", "systolic tone", "III tone", "the IV tone"], "ans": 4}, {"q": "Minute volume of the right ventricle of the heart:", "opts": ["same as the minute volume of the left", "2 times more left", "5 times more left", "2 times less left", "5 times smaller than the left"], "ans": 0}, {"q": "The strength of the contraction of the heart in the experiment can be estimated by:", "opts": ["ECG", "mechanocardiogram", "phonocardiogram", "echocardiogram", "EEG"], "ans": 1}, {"q": "The number of heart contractions in 1 min is:", "opts": ["minute volume", "stroke volume", "cardiac index", "heart rate", "systolic volume"], "ans": 3}]}];
+
+let state = {
+  categoryIdx: -1,
+  questions: [],
+  current: 0,
+  answers: {},
+  revealed: {},
+  startTime: null,
+  timerInterval: null,
+  timerMode: false,
+  elapsed: 0
+};
+
+// Progress storage
+function loadProgress() {
+  try { return JSON.parse(localStorage.getItem('physio_progress') || '{}'); } catch { return {}; }
+}
+
+function saveProgress(catIdx) {
+  const p = loadProgress();
+  p[catIdx] = (p[catIdx] || 0);
+  localStorage.setItem('physio_progress', JSON.stringify(p));
+}
+
+function getTotalCompleted() {
+  const p = loadProgress();
+  return Object.values(p).reduce((a,b)=>a+b,0);
+}
+
+// Build home
+function buildHome() {
+  const grid = document.getElementById('categoriesGrid');
+  grid.innerHTML = '';
+  const total = QUIZ_DATA.reduce((a,c)=>a+c.questions.length,0);
+  document.getElementById('totalQCount').textContent = total;
+  document.getElementById('completedCount').textContent = getTotalCompleted();
+
+  QUIZ_DATA.forEach((cat, i) => {
+    const div = document.createElement('div');
+    div.className = 'category-card';
+    div.innerHTML = `
+      <span class="cat-icon">${cat.icon}</span>
+      <div class="cat-title">${cat.title}</div>
+      <div class="cat-count">${cat.questions.length} questions</div>
+      <div class="cat-progress-bar">
+        <div class="cat-progress-fill" id="progress-${i}"></div>
+      </div>
+    `;
+    div.onclick = () => showCatMenu(i);
+    grid.appendChild(div);
+  });
+}
+
+function showCatMenu(i) {
+  const cat = QUIZ_DATA[i];
+  const choice = confirm(`${cat.icon} ${cat.title}\n${cat.questions.length} questions\n\nClick OK for Practice Mode, Cancel for Timed Test`);
+  startQuiz(i, !choice);
+}
+
+function startQuiz(catIdx, timerMode) {
+  state.categoryIdx = catIdx;
+  state.timerMode = timerMode;
+  state.answers = {};
+  state.revealed = {};
+  state.current = 0;
+  state.elapsed = 0;
+
+  if (catIdx === -1) {
+    // All questions shuffled
+    let all = [];
+    QUIZ_DATA.forEach((cat, ci) => {
+      cat.questions.forEach((q, qi) => all.push({...q, _ci: ci, _qi: qi}));
+    });
+    shuffle(all);
+    state.questions = all.slice(0, 50); // 50-question random session
+  } else {
+    state.questions = [...QUIZ_DATA[catIdx].questions];
+    shuffle(state.questions);
+  }
+
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+
+  document.getElementById('quizCatLabel').textContent =
+    catIdx === -1 ? '🎲 Random Mix' : `${QUIZ_DATA[catIdx].icon} ${QUIZ_DATA[catIdx].title}`;
+
+  state.startTime = Date.now();
+  clearInterval(state.timerInterval);
+  state.timerInterval = setInterval(updateTimer, 1000);
+
+  renderQuestion();
+}
+
+function shuffle(arr) {
+  for (let i=arr.length-1; i>0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+}
+
+function updateTimer() {
+  state.elapsed = Math.floor((Date.now() - state.startTime) / 1000);
+  document.getElementById('quizTimer').textContent = formatTime(state.elapsed);
+}
+
+function formatTime(s) {
+  const m = Math.floor(s/60);
+  const sec = s%60;
+  return `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+}
+
+function renderQuestion() {
+  const q = state.questions[state.current];
+  const total = state.questions.length;
+  const progress = ((state.current+1)/total)*100;
+
+  document.getElementById('progressFill').style.width = progress+'%';
+  document.getElementById('quizProgressText').textContent = `Question ${state.current+1} of ${total}`;
+  document.getElementById('questionNum').textContent = `Question ${state.current+1}`;
+  document.getElementById('questionText').textContent = q.q;
+
+  document.getElementById('prevBtn').disabled = state.current === 0;
+
+  const revealed = state.revealed[state.current];
+  const userAns = state.answers[state.current];
+
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+
+  const letters = ['A','B','C','D','E','F'];
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.disabled = revealed !== undefined;
+
+    let letterClass = '';
+    if (revealed !== undefined) {
+      if (i === q.ans) { btn.classList.add('correct'); letterClass = '✓'; }
+      else if (i === userAns && i !== q.ans) { btn.classList.add('wrong'); letterClass = '✗'; }
+    }
+
+    btn.innerHTML = `
+      <span class="option-letter">${letterClass || letters[i] || i+1}</span>
+      <span>${opt}</span>
+    `;
+
+    if (revealed === undefined) {
+      btn.onclick = () => selectAnswer(i);
+    }
+
+    grid.appendChild(btn);
+  });
+
+  // Update next button
+  const nextBtn = document.getElementById('nextBtn');
+  if (state.current === total-1) {
+    nextBtn.textContent = revealed !== undefined ? 'See Results →' : 'Submit Quiz';
+    nextBtn.disabled = revealed === undefined && userAns === undefined;
+  } else {
+    nextBtn.textContent = 'Next Question →';
+    nextBtn.disabled = revealed === undefined;
+  }
+}
+
+function selectAnswer(i) {
+  if (state.revealed[state.current] !== undefined) return;
+  state.answers[state.current] = i;
+  state.revealed[state.current] = i;
+
+  const q = state.questions[state.current];
+  const total = state.questions.length;
+
+  // Re-render to show correct/wrong
+  renderQuestion();
+
+  // Auto-advance after 1.5s if not last
+  if (state.current < total - 1) {
+    setTimeout(() => nextQuestion(), 1200);
+  } else {
+    // Enable finish button
+    document.getElementById('nextBtn').disabled = false;
+  }
+}
+
+function nextQuestion() {
+  const total = state.questions.length;
+  if (state.current === total-1) {
+    // Last question - if not answered, don't proceed
+    if (state.revealed[state.current] === undefined && state.answers[state.current] === undefined) return;
+    showResults();
+    return;
+  }
+  state.current++;
+  renderQuestion();
+}
+
+function prevQuestion() {
+  if (state.current > 0) {
+    state.current--;
+    renderQuestion();
+  }
+}
+
+function goHome() {
+  clearInterval(state.timerInterval);
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('home').style.display = 'flex';
+  buildHome();
+}
+
+function showResults() {
+  clearInterval(state.timerInterval);
+
+  const total = state.questions.length;
+  let correct = 0;
+  state.questions.forEach((q, i) => {
+    if (state.answers[i] === q.ans) correct++;
+  });
+  const wrong = total - correct;
+  const pct = Math.round((correct/total)*100);
+
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('results').style.display = 'block';
+
+  // Emoji & title
+  let emoji = pct >= 80 ? '🎉' : pct >= 60 ? '👍' : pct >= 40 ? '📚' : '💪';
+  let title = pct >= 80 ? 'Excellent Work!' : pct >= 60 ? 'Good Job!' : pct >= 40 ? 'Keep Studying!' : 'Keep Practicing!';
+  document.getElementById('resultEmoji').textContent = emoji;
+  document.getElementById('resultTitle').textContent = title;
+  document.getElementById('resultSubtitle').textContent = `You scored ${correct} out of ${total} questions`;
+
+  document.getElementById('resCorrect').textContent = correct;
+  document.getElementById('resWrong').textContent = wrong;
+  document.getElementById('resTime').textContent = formatTime(state.elapsed);
+  document.getElementById('scorePct').textContent = pct+'%';
+
+  // Ring animation
+  const circumference = 2 * Math.PI * 70; // 439.82
+  const offset = circumference - (pct/100) * circumference;
+  setTimeout(() => {
+    document.getElementById('scoreCircle').style.strokeDashoffset = offset;
+  }, 100);
+
+  // Build review
+  const reviewDiv = document.getElementById('reviewSection');
+  reviewDiv.innerHTML = '<h3 style="font-family:DM Serif Display,serif;font-size:20px;margin-bottom:20px;">Review Answers</h3>';
+  state.questions.forEach((q, i) => {
+    const userAns = state.answers[i];
+    const isCorrect = userAns === q.ans;
+    const div = document.createElement('div');
+    div.className = `review-item ${isCorrect ? 'correct-review' : 'wrong-review'}`;
+    div.innerHTML = `
+      <div class="review-q">${i+1}. ${q.q}</div>
+      <div class="review-ans">
+        ${!isCorrect && userAns !== undefined ? `<span class="review-your">Your answer: ${q.opts[userAns]}</span>` : ''}
+        ${!isCorrect && userAns === undefined ? `<span class="review-your">Not answered</span>` : ''}
+        <span class="review-correct">✓ Correct: ${q.opts[q.ans]}</span>
+      </div>
+    `;
+    reviewDiv.appendChild(div);
+  });
+
+  reviewDiv.classList.add('hidden');
+}
+
+function toggleReview() {
+  const r = document.getElementById('reviewSection');
+  r.classList.toggle('hidden');
+}
+
+// Init
+buildHome();
+</script>
+</body>
+</html>
